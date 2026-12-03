@@ -16,8 +16,6 @@
       --primary: #7c2231;
       --primary-hover: #621925;
       --primary-soft: #f9ebee;
-      --gold: #b45309;
-      --gold-soft: #fef3c7;
       --ok: #15803d;
       --ok-bg: #dcfce7;
       --warn: #b45309;
@@ -40,15 +38,12 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header moderno */
+    /* Header NO estático: se desplaza al hacer scroll */
     header {
       background: linear-gradient(135deg, #24171c 0%, #521a24 52%, #7c2231 100%);
       color: #fff;
-      padding: 1.35rem 1.5rem 0;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      padding: 1.35rem 1.5rem 1rem;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
     }
     .header-inner {
       max-width: 1320px;
@@ -60,7 +55,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      padding-bottom: 1rem;
+      padding-bottom: 0.9rem;
     }
     .brand h1 {
       margin: 0;
@@ -81,9 +76,9 @@
       align-items: center;
     }
     .hdr-btn {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.15);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 10px;
       padding: 0.5rem 0.9rem;
       font-size: 0.85rem;
@@ -93,9 +88,8 @@
       align-items: center;
       gap: 0.4rem;
       transition: all 0.15s ease;
-      backdrop-filter: blur(6px);
     }
-    .hdr-btn:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+    .hdr-btn:hover { background: rgba(255, 255, 255, 0.25); }
     .hdr-btn.accent {
       background: #f59e0b;
       color: #1c1917;
@@ -108,7 +102,6 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-      padding-bottom: 0.9rem;
     }
     .weather-pill {
       background: rgba(0, 0, 0, 0.22);
@@ -119,34 +112,53 @@
       color: rgba(255, 255, 255, 0.94);
     }
 
-    /* Navigation Tabs */
+    /* Barra de pestañas SIEMPRE visible y completa (sin scroll oculto) */
+    .nav-wrapper {
+      max-width: 1320px;
+      margin: 1.25rem auto 0;
+      padding: 0 1.25rem;
+    }
     .main-nav {
-      display: flex;
-      gap: 0.4rem;
-      overflow-x: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      background: var(--surface);
+      padding: 0.5rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    @media (max-width: 680px) {
+      .main-nav { grid-template-columns: 1fr; }
     }
     .main-tab {
-      background: rgba(255, 255, 255, 0.08);
-      border: none;
-      color: rgba(255, 255, 255, 0.85);
-      padding: 0.75rem 1.25rem;
-      font-size: 0.95rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.8rem 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
-      border-radius: 12px 12px 0 0;
+      border-radius: 10px;
       transition: all 0.15s ease;
-      white-space: nowrap;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
     }
-    .main-tab:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .main-tab:hover { background: var(--surface-alt); }
     .main-tab.active {
-      background: var(--bg);
-      color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(124, 34, 49, 0.22);
     }
 
     /* Main Content */
     main {
       max-width: 1320px;
-      margin: 1.5rem auto;
+      margin: 1.25rem auto;
       padding: 0 1.25rem 3.5rem;
     }
     .view-section { display: none; animation: fadeIn 0.2s ease; }
@@ -158,7 +170,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 1rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
     }
     .stat-card {
       background: var(--surface);
@@ -185,7 +197,7 @@
       margin-top: 0.15rem;
     }
 
-    /* Linear Timeline */
+    /* Linear Timeline (Tarjetas clicables enteras) */
     .days-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -243,12 +255,14 @@
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
+      cursor: pointer;
       transition: all 0.15s ease;
     }
     .tl-item:last-child { margin-bottom: 0; }
     .tl-item:hover {
       border-color: var(--primary);
       background: #fff;
+      transform: translateX(3px);
       box-shadow: var(--shadow-sm);
     }
     .tl-item::before {
@@ -294,19 +308,15 @@
     .badge-err { background: var(--err-bg); color: var(--err); }
 
     .tl-title { font-weight: 800; font-size: 1rem; margin: 0.15rem 0; }
-    .tl-desc { font-size: 0.83rem; color: var(--text-muted); margin: 0.2rem 0 0.55rem; }
-    .btn-link {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid #eccfd4;
-      border-radius: 8px;
-      padding: 0.35rem 0.7rem;
-      font-size: 0.8rem;
+    .tl-desc { font-size: 0.83rem; color: var(--text-muted); margin: 0.2rem 0 0.4rem; }
+    .tl-cta {
+      font-size: 0.78rem;
       font-weight: 700;
-      cursor: pointer;
-      transition: background 0.12s ease;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
     }
-    .btn-link:hover { background: #f3d8dd; }
 
     .sunset-marker {
       margin: 0.75rem 0;
@@ -321,48 +331,48 @@
       gap: 0.35rem;
     }
 
-    /* History View */
-    .history-layout {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 1.35rem;
-      align-items: start;
-    }
-    @media (max-width: 880px) {
-      .history-layout { grid-template-columns: 1fr; }
-    }
-    .stop-tabs-sidebar {
+    /* History View con desplegable compacto */
+    .history-selector-bar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 0.7rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
       box-shadow: var(--shadow-sm);
       display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      max-height: 76vh;
-      overflow-y: auto;
-    }
-    .stop-tab-btn {
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 0.65rem 0.85rem;
-      cursor: pointer;
-      font-size: 0.9rem;
-      color: var(--text);
-      display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      justify-content: space-between;
+      gap: 0.85rem;
     }
-    .stop-tab-btn:hover { background: var(--surface-soft); }
-    .stop-tab-btn.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: #e7c2c9;
+    .history-select-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      flex: 1;
+      min-width: 260px;
+    }
+    .history-select-group label {
       font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+    .history-select {
+      flex: 1;
+      max-width: 440px;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .history-select:focus {
+      outline: none;
+      border-color: var(--primary);
     }
 
     .stop-detail-card {
@@ -371,6 +381,8 @@
       border-radius: var(--radius);
       padding: 1.75rem 2rem;
       box-shadow: var(--shadow-md);
+      max-width: 960px;
+      margin: 0 auto;
     }
     .stop-detail-header {
       border-bottom: 1px solid var(--border);
@@ -417,40 +429,42 @@
       flex-wrap: wrap;
     }
 
-    /* Editor View (Uncle-friendly) */
-    .help-box {
-      background: #fff;
+    /* Editor Ultra-Intuitivo para el tío */
+    .guide-steps {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-left: 5px solid var(--primary);
       border-radius: var(--radius);
       padding: 1rem 1.25rem;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.1rem;
       box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
       align-items: center;
-      gap: 1rem;
     }
-    .help-box p { margin: 0.2rem 0 0; font-size: 0.9rem; color: var(--text-muted); }
+    .guide-step {
+      font-size: 0.88rem;
+    }
+    .guide-step strong { color: var(--primary); display: block; margin-bottom: 0.15rem; }
 
     .toolbar-panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.15rem;
+      padding: 0.95rem 1.2rem;
+      margin-bottom: 1.1rem;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.75rem;
     }
     .btn-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.45rem;
       align-items: center;
     }
     .btn {
@@ -458,7 +472,7 @@
       background: var(--surface);
       color: var(--text);
       border-radius: 10px;
-      padding: 0.52rem 0.9rem;
+      padding: 0.5rem 0.85rem;
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
@@ -484,14 +498,9 @@
     .viability-banner {
       border-radius: var(--radius);
       padding: 1rem 1.25rem;
-      margin-bottom: 1.25rem;
-      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.96rem;
       font-weight: 700;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
     }
     .viability-banner.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
     .viability-banner.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fcd34d; }
@@ -530,7 +539,7 @@
       border: 1px solid var(--border);
       border-left: 6px solid var(--ok);
       border-radius: 12px;
-      padding: 0.85rem 0.95rem;
+      padding: 0.9rem;
       margin-bottom: 0.85rem;
       cursor: grab;
       transition: box-shadow 0.12s ease;
@@ -546,56 +555,79 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 0.5rem;
+      margin-bottom: 0.55rem;
     }
-    .drag-card-title { font-weight: 800; font-size: 0.96rem; }
-    .quick-nudge {
+    .drag-card-title { font-weight: 800; font-size: 0.98rem; }
+
+    /* Controles grandes y claros para el tío */
+    .easy-row {
       display: flex;
-      gap: 0.3rem;
-      margin-top: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .nudge-btn {
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.2rem 0.5rem;
-      font-size: 0.74rem;
+      border-radius: 9px;
+      padding: 0.35rem 0.5rem;
+    }
+    .easy-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .day-pills {
+      display: flex;
+      gap: 0.25rem;
+    }
+    .day-pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 0.28rem 0.6rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
-    .nudge-btn:hover { background: var(--surface-alt); }
-
-    .drag-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 0.45rem;
-      margin-top: 0.55rem;
+    .day-pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
-    .drag-controls label {
+    .time-stepper {
       display: flex;
-      flex-direction: column;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 700;
+      align-items: center;
+      gap: 0.3rem;
     }
-    .drag-controls input, .drag-controls select {
-      margin-top: 0.18rem;
-      padding: 0.32rem 0.4rem;
+    .step-btn {
+      background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.82rem;
-      background: #fff;
-      font-weight: 600;
+      border-radius: 7px;
+      padding: 0.26rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .step-btn:hover { background: #dfd8ca; }
+    .time-input-clean {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.22rem 0.35rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--surface-soft);
     }
 
     .validation-msgs {
       margin-top: 0.55rem;
-      font-size: 0.79rem;
+      font-size: 0.8rem;
       display: flex;
       flex-direction: column;
       gap: 0.2rem;
     }
-    .msg-ok { color: var(--ok); font-weight: 600; }
+    .msg-ok { color: var(--ok); font-weight: 700; }
     .msg-warn { color: var(--warn); font-weight: 700; }
     .msg-err { color: var(--err); font-weight: 700; }
 
@@ -614,7 +646,6 @@
       margin-top: 0.7rem;
     }
 
-    /* Toast Notification */
     #toast {
       position: fixed;
       bottom: 1.5rem;
@@ -634,11 +665,10 @@
     }
     #toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Print / Exportar a PDF */
     .print-only-header { display: none; }
     @media print {
       body { background: #fff; color: #000; font-size: 11pt; }
-      header, .main-nav, .btn-link, #view-history, #view-editor, #toast { display: none !important; }
+      header, .nav-wrapper, .tl-cta, #view-history, #view-editor, #toast { display: none !important; }
       #view-linear { display: block !important; }
       .print-only-header {
         display: block !important;
@@ -664,36 +694,38 @@
       <div class="header-top">
         <div class="brand">
           <h1>🏰 Viaje a Burgos &amp; Atapuerca</h1>
-          <p>11–13 de diciembre de 2026 · Guía interactiva y planificador fácil</p>
+          <p>11–13 de diciembre de 2026 · Guía interactiva y planificador</p>
         </div>
         <div class="header-actions">
-          <button class="hdr-btn" onclick="saveManual()" title="Guardar los cambios actuales en este navegador">💾 Guardar ajustes</button>
-          <button class="hdr-btn" onclick="exportJSON()" title="Descargar un archivo con tu itinerario para enviarlo por WhatsApp o email">📤 Compartir plan</button>
-          <button class="hdr-btn" onclick="document.getElementById('import-file').click()" title="Cargar un archivo de plan compartido">📥 Cargar plan</button>
+          <button class="hdr-btn" onclick="saveManual()">💾 Guardar ajustes</button>
+          <button class="hdr-btn" onclick="exportJSON()">📤 Compartir plan</button>
+          <button class="hdr-btn" onclick="document.getElementById('import-file').click()">📥 Cargar plan</button>
           <input type="file" id="import-file" accept=".json" style="display:none" onchange="importJSON(event)" />
           <button class="hdr-btn accent" onclick="exportPDF()">📄 Exportar a PDF</button>
         </div>
       </div>
 
       <div class="weather-strip">
-        <span class="weather-pill">🌤️ Viernes 11: 2–9 °C (posible niebla)</span>
-        <span class="weather-pill">❄️ Sábado 12: 1–9 °C (frío seco en Atapuerca)</span>
-        <span class="weather-pill">☀️ Domingo 13: 4–9 °C (estable)</span>
-        <span class="weather-pill">🌇 Anochece a las 17:42 h</span>
+        <span class="weather-pill">🌤️ Vie 11: 2–9 °C (niebla matinal)</span>
+        <span class="weather-pill">❄️ Sáb 12: 1–9 °C (frío seco en Atapuerca)</span>
+        <span class="weather-pill">☀️ Dom 13: 4–9 °C (estable)</span>
+        <span class="weather-pill">🌇 Anochece: 17:42 h</span>
       </div>
-
-      <nav class="main-nav">
-        <button class="main-tab active" data-tab="linear">🕒 1. Itinerario por Horas</button>
-        <button class="main-tab" data-tab="history">📖 2. Historia de cada Sitio</button>
-        <button class="main-tab" data-tab="editor">🧩 3. Cambiar Horas y Días</button>
-      </nav>
     </div>
   </header>
+
+  <div class="nav-wrapper">
+    <nav class="main-nav">
+      <button class="main-tab active" data-tab="linear">🕒 1. Itinerario por Horas</button>
+      <button class="main-tab" data-tab="history">📖 2. Historia de cada Sitio</button>
+      <button class="main-tab" data-tab="editor">🧩 3. Cambiar Horas y Días</button>
+    </nav>
+  </div>
 
   <main>
     <div class="print-only-header">
       <h1>Itinerario Burgos &amp; Atapuerca (11–13 de diciembre de 2026)</h1>
-      <p>Previsión orientativa: 1–9 °C (abrigo de invierno). Anochece a las 17:42 h. Atapuerca requiere reserva previa (947 42 10 00).</p>
+      <p>Previsión orientativa: 1–9 °C. Anochece a las 17:42 h. Atapuerca requiere reserva previa (947 42 10 00).</p>
     </div>
 
     <!-- PESTAÑA 1: ITINERARIO LINEAL -->
@@ -702,39 +734,42 @@
       <div class="days-grid" id="linear-days-grid"></div>
     </section>
 
-    <!-- PESTAÑA 2: HISTORIA POR PARADAS -->
+    <!-- PESTAÑA 2: HISTORIA CON DESPLEGABLE -->
     <section id="view-history" class="view-section">
-      <div class="history-layout">
-        <aside class="stop-tabs-sidebar" id="history-sidebar"></aside>
-        <article class="stop-detail-card" id="history-detail"></article>
+      <div class="history-selector-bar">
+        <div class="history-select-group">
+          <label for="history-dropdown">📍 Elige un sitio:</label>
+          <select id="history-dropdown" class="history-select" onchange="onHistorySelectChange(this.value)"></select>
+        </div>
+        <div class="btn-group" id="history-top-arrows"></div>
       </div>
+      <article class="stop-detail-card" id="history-detail"></article>
     </section>
 
-    <!-- PESTAÑA 3: EDITOR FÁCIL Y VALIDADOR -->
+    <!-- PESTAÑA 3: EDITOR ULTRA-INTUITIVO -->
     <section id="view-editor" class="view-section">
-      <div class="help-box">
-        <div>
-          <strong>👋 ¿Cómo cambiar el plan fácilmente?</strong>
-          <p>Puedes <strong>arrastrar cualquier tarjeta</strong> de un día a otro, o usar los botones rápidos <strong>«-15m / +15m»</strong> y los selectores de <strong>Día</strong> y <strong>Hora</strong>. El programa te avisa solo si algún sitio está cerrado a esa hora.</p>
-        </div>
-        <button class="btn btn-save" onclick="saveManual()">💾 Guardar mis ajustes</button>
+      <div class="guide-steps">
+        <div class="guide-step"><strong>1️⃣ Cambiar de día</strong>Pulsa los botones <b>Vie / Sáb / Dom</b> en cualquier tarjeta (o arrástrala).</div>
+        <div class="guide-step"><strong>2️⃣ Cambiar la hora</strong>Pulsa <b>-15m / +15m</b> para mover la hora o ajusta la duración.</div>
+        <div class="guide-step"><strong>3️⃣ Comprobar y guardar</strong>Si ves <b>✅ Verde</b> es viable; si sale <b>❌ Rojo</b> está cerrado. Pulsa <b>💾 Guardar</b> al terminar.</div>
       </div>
 
       <div class="toolbar-panel">
         <div class="btn-group">
-          <span style="font-size:0.84rem;font-weight:700;color:var(--text-muted)">Planes listos para probar:</span>
-          <button class="btn" onclick="loadPreset('op1')">Opción 1 (Atapuerca + Aves Sáb.)</button>
-          <button class="btn" onclick="loadPreset('op2')">Opción 2 (Aves 09:30 + Atapuerca 12:00)</button>
-          <button class="btn btn-primary" onclick="loadPreset('op3')">Opción 3 (Base: Atapuerca+CAREX)</button>
-          <button class="btn" onclick="loadPreset('op4')">Opción 4 (Atapuerca Domingo)</button>
+          <span style="font-size:0.84rem;font-weight:700;color:var(--text-muted)">Opciones predefinidas:</span>
+          <button class="btn" onclick="loadPreset('op1')">Opción 1 (Atapuerca+Aves Sáb)</button>
+          <button class="btn" onclick="loadPreset('op2')">Opción 2 (Aves 09:30+Atap. 12:00)</button>
+          <button class="btn btn-primary" onclick="loadPreset('op3')">Opción 3 (Base: Atap.+CAREX)</button>
+          <button class="btn" onclick="loadPreset('op4')">Opción 4 (Atapuerca Dom)</button>
         </div>
+        <button class="btn btn-save" onclick="saveManual()">💾 Guardar mis ajustes</button>
       </div>
 
       <div id="viability-banner" class="viability-banner ok"></div>
       <div class="editor-board" id="editor-board"></div>
 
       <div class="pool-section">
-        <strong>➕ ¿Falta algún sitio? Pulsa para añadirlo al itinerario:</strong>
+        <strong>➕ ¿Quieres añadir algún sitio más al viaje? Pulsa encima para añadirlo:</strong>
         <div class="pool-chips" id="pool-chips"></div>
       </div>
     </section>
@@ -1205,7 +1240,7 @@
       sun: { title: 'Domingo 13 de diciembre', sub: 'Cerro + Las Huelgas · 4–9 °C' }
     };
 
-    const STORAGE_KEY = 'burgos_itinerary_v2';
+    const STORAGE_KEY = 'burgos_itinerary_v3';
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(PRESETS.op3);
     let selectedHistoryId = 'atapuerca';
     let draggedUid = null;
@@ -1318,7 +1353,7 @@
     function renderAll() {
       persistState();
       renderLinear();
-      renderHistorySidebar();
+      renderHistoryDropdown();
       renderHistoryDetail();
       renderEditor();
     }
@@ -1374,6 +1409,9 @@
 
           const card = document.createElement('div');
           card.className = `tl-item status-${res.status}`;
+          card.title = 'Pulsa para ver la historia y detalles de este sitio';
+          card.onclick = () => openHistoryTab(p.id);
+
           const statusBadge = res.status === 'err'
             ? '<span class="badge badge-err">❌ Conflicto</span>'
             : (res.status === 'warn' ? '<span class="badge badge-warn">⚠️ Ajustado</span>' : '<span class="badge badge-ok">✓ Viable</span>');
@@ -1388,9 +1426,7 @@
             </div>
             <div class="tl-title">${p.name}</div>
             <div class="tl-desc">${p.hoursText}</div>
-            <div>
-              <button class="btn-link" onclick="openHistoryTab('${p.id}')">📖 Leer historia y detalles</button>
-            </div>
+            <div class="tl-cta">📖 Pulsa para ver historia →</div>
           `;
           list.appendChild(card);
         });
@@ -1402,7 +1438,7 @@
         <div class="stat-card">
           <div class="stat-label">Paradas del viaje</div>
           <div class="stat-value">${totalStops} visitas</div>
-          <div class="stat-sub">Viernes, Sábado y Domingo</div>
+          <div class="stat-sub">Pulsa en cualquier parada para ver su historia</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Entradas estimadas</div>
@@ -1420,23 +1456,25 @@
     function openHistoryTab(placeId) {
       selectedHistoryId = placeId;
       switchMainTab('history');
-      renderHistorySidebar();
+      renderHistoryDropdown();
+      renderHistoryDetail();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function onHistorySelectChange(placeId) {
+      selectedHistoryId = placeId;
       renderHistoryDetail();
     }
 
-    function renderHistorySidebar() {
-      const sb = document.getElementById('history-sidebar');
-      sb.innerHTML = '';
+    function renderHistoryDropdown() {
+      const dd = document.getElementById('history-dropdown');
+      dd.innerHTML = '';
       Object.values(PLACES).forEach(p => {
-        const btn = document.createElement('button');
-        btn.className = `stop-tab-btn ${p.id === selectedHistoryId ? 'active' : ''}`;
-        btn.innerHTML = `<span>${p.name}</span><small>${p.priceText}</small>`;
-        btn.onclick = () => {
-          selectedHistoryId = p.id;
-          renderHistorySidebar();
-          renderHistoryDetail();
-        };
-        sb.appendChild(btn);
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${p.name} (${p.priceText})`;
+        if (p.id === selectedHistoryId) opt.selected = true;
+        dd.appendChild(opt);
       });
     }
 
@@ -1446,6 +1484,11 @@
       const p = list[idx];
       const prev = idx > 0 ? list[idx - 1] : null;
       const next = idx < list.length - 1 ? list[idx + 1] : null;
+
+      document.getElementById('history-top-arrows').innerHTML = `
+        ${prev ? `<button class="btn" onclick="openHistoryTab('${prev.id}')">← Anterior</button>` : ''}
+        ${next ? `<button class="btn btn-primary" onclick="openHistoryTab('${next.id}')">Siguiente →</button>` : ''}
+      `;
 
       const scheduled = state.filter(x => x.placeId === p.id);
       const schedText = scheduled.length
@@ -1525,27 +1568,36 @@
           card.innerHTML = `
             <div class="drag-card-top">
               <div class="drag-card-title">⠿ ${p.name}</div>
-              <button class="btn" style="padding:0.2rem 0.5rem;font-size:0.75rem;" onclick="removeItem('${it.uid}')" title="Quitar del plan">✕ Quitar</button>
+              <button class="btn" style="padding:0.2rem 0.55rem;font-size:0.75rem;" onclick="removeItem('${it.uid}')">✕ Quitar</button>
             </div>
-            <div class="quick-nudge">
-              <button class="nudge-btn" onclick="nudgeTime('${it.uid}', -15)">⏪ -15 min</button>
-              <button class="nudge-btn" onclick="nudgeTime('${it.uid}', 15)">⏩ +15 min</button>
+
+            <div class="easy-row">
+              <span class="easy-label">Día:</span>
+              <div class="day-pills">
+                <button class="day-pill-btn ${it.day === 'fri' ? 'active' : ''}" onclick="updateItem('${it.uid}','day','fri')">Vie</button>
+                <button class="day-pill-btn ${it.day === 'sat' ? 'active' : ''}" onclick="updateItem('${it.uid}','day','sat')">Sáb</button>
+                <button class="day-pill-btn ${it.day === 'sun' ? 'active' : ''}" onclick="updateItem('${it.uid}','day','sun')">Dom</button>
+              </div>
             </div>
-            <div class="drag-controls">
-              <label>Día
-                <select onchange="updateItem('${it.uid}','day',this.value)">
-                  <option value="fri" ${it.day === 'fri' ? 'selected' : ''}>Viernes</option>
-                  <option value="sat" ${it.day === 'sat' ? 'selected' : ''}>Sábado</option>
-                  <option value="sun" ${it.day === 'sun' ? 'selected' : ''}>Domingo</option>
-                </select>
-              </label>
-              <label>Hora inicio
-                <input type="time" value="${it.start}" onchange="updateItem('${it.uid}','start',this.value)" />
-              </label>
-              <label>Duración (min)
-                <input type="number" min="15" max="240" step="5" value="${it.duration}" onchange="updateItem('${it.uid}','duration',this.value)" />
-              </label>
+
+            <div class="easy-row">
+              <span class="easy-label">Inicio:</span>
+              <div class="time-stepper">
+                <button class="step-btn" onclick="nudgeTime('${it.uid}', -15)">-15m</button>
+                <input class="time-input-clean" type="time" value="${it.start}" onchange="updateItem('${it.uid}','start',this.value)" />
+                <button class="step-btn" onclick="nudgeTime('${it.uid}', 15)">+15m</button>
+              </div>
             </div>
+
+            <div class="easy-row">
+              <span class="easy-label">Duración:</span>
+              <div class="time-stepper">
+                <button class="step-btn" onclick="nudgeDuration('${it.uid}', -15)">-15m</button>
+                <strong style="font-size:0.84rem;min-width:52px;text-align:center;">${it.duration} min</strong>
+                <button class="step-btn" onclick="nudgeDuration('${it.uid}', 15)">+15m</button>
+              </div>
+            </div>
+
             <div class="validation-msgs">${msgsHtml}</div>
           `;
           col.appendChild(card);
@@ -1587,6 +1639,13 @@
       renderAll();
     }
 
+    function nudgeDuration(uid, deltaMin) {
+      const it = state.find(x => x.uid === uid);
+      if (!it) return;
+      it.duration = Math.max(15, Math.min(240, Number(it.duration) + deltaMin));
+      renderAll();
+    }
+
     function updateItem(uid, field, val) {
       const it = state.find(x => x.uid === uid);
       if (!it) return;
@@ -1615,7 +1674,7 @@
     function loadPreset(key) {
       state = structuredClone(PRESETS[key]);
       renderAll();
-      showToast(`Cargado plan predefinido`);
+      showToast('Plan cargado');
     }
 
     function switchMainTab(tabName) {
