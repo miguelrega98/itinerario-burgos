@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía &amp; Itinerario Burgos · 11–13 Dic 2026</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --surface-alt: #ede8dd;
+      --border: #dfd8ca;
+      --text: #1c2026;
+      --text-muted: #5a6270;
+      --primary: #7c2231;
+      --primary-hover: #621925;
+      --primary-soft: #f9ebee;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --shadow-sm: 0 2px 8px rgba(28, 32, 38, 0.05);
+      --shadow-md: 0 8px 24px rgba(28, 32, 38, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header moderno */
+    header {
+      background: linear-gradient(135deg, #24171c 0%, #521a24 52%, #7c2231 100%);
+      color: #fff;
+      padding: 1.35rem 1.5rem 0;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1rem;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 0.2rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.88;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+      backdrop-filter: blur(6px);
+    }
+    .hdr-btn:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+    .hdr-btn.accent {
+      background: #f59e0b;
+      color: #1c1917;
+      border-color: #fbbf24;
+      font-weight: 700;
+    }
+    .hdr-btn.accent:hover { background: #fbbf24; }
+
+    .weather-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding-bottom: 0.9rem;
+    }
+    .weather-pill {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    /* Navigation Tabs */
+    .main-nav {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+    }
+    .main-tab {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 0.75rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 12px 12px 0 0;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .main-tab:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .main-tab.active {
+      background: var(--bg);
+      color: var(--primary);
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1320px;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem 3.5rem;
+    }
+    .view-section { display: none; animation: fadeIn 0.2s ease; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Summary Cards */
+    .summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 0.2rem;
+    }
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Linear Timeline */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 1.35rem;
+    }
+    .day-column {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .day-header {
+      background: linear-gradient(180deg, var(--surface-alt) 0%, #e7e1d4 100%);
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .day-header h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .day-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 0.1rem;
+    }
+    .timeline-list {
+      position: relative;
+      padding: 1.2rem 1.2rem 1.3rem 2.5rem;
+      flex: 1;
+    }
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 1.25rem;
+      top: 1.5rem;
+      bottom: 1.5rem;
+      width: 3px;
+      background: var(--surface-alt);
+      border-radius: 3px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 1rem;
+      padding: 0.85rem 1rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: all 0.15s ease;
+    }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-item:hover {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -1.6rem;
+      top: 1.1rem;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--ok);
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 2px var(--ok);
+    }
+    .tl-item.status-warn::before { background: var(--warn); box-shadow: 0 0 0 2px var(--warn); }
+    .tl-item.status-err::before { background: var(--err); box-shadow: 0 0 0 2px var(--err); }
+
+    .tl-time-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.3rem;
+    }
+    .tl-time {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+    }
+    .badge-price { background: var(--surface-alt); color: var(--text); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-err { background: var(--err-bg); color: var(--err); }
+
+    .tl-title { font-weight: 800; font-size: 1rem; margin: 0.15rem 0; }
+    .tl-desc { font-size: 0.83rem; color: var(--text-muted); margin: 0.2rem 0 0.55rem; }
+    .btn-link {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #eccfd4;
+      border-radius: 8px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .btn-link:hover { background: #f3d8dd; }
+
+    .sunset-marker {
+      margin: 0.75rem 0;
+      padding: 0.35rem 0.75rem;
+      background: #1e293b;
+      color: #fde68a;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* History View */
+    .history-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .history-layout { grid-template-columns: 1fr; }
+    }
+    .stop-tabs-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.7rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      max-height: 76vh;
+      overflow-y: auto;
+    }
+    .stop-tab-btn {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .stop-tab-btn:hover { background: var(--surface-soft); }
+    .stop-tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #e7c2c9;
+      font-weight: 800;
+    }
+
+    .stop-detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      box-shadow: var(--shadow-md);
+    }
+    .stop-detail-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+    .stop-detail-header h2 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    .stop-logistics-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.35rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+      font-size: 0.88rem;
+    }
+    .history-content { font-size: 0.98rem; }
+    .history-content h3 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin: 1.25rem 0 0.45rem;
+    }
+    .history-content ul { padding-left: 1.3rem; margin: 0.35rem 0 0.9rem; }
+    .history-content li { margin-bottom: 0.5rem; }
+    .history-nav-footer {
+      margin-top: 1.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Editor View (Uncle-friendly) */
+    .help-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .help-box p { margin: 0.2rem 0 0; font-size: 0.9rem; color: var(--text-muted); }
+
+    .toolbar-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 0.52rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.12s ease;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-save {
+      background: var(--ok);
+      color: #fff;
+      border-color: var(--ok);
+    }
+    .btn-save:hover { background: #166534; }
+
+    .viability-banner {
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .viability-banner.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+    .viability-banner.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fcd34d; }
+    .viability-banner.err { background: var(--err-bg); color: var(--err); border: 1px solid #fca5a5; }
+
+    .editor-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+    .editor-col {
+      background: var(--surface);
+      border: 2px dashed transparent;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 1rem;
+      min-height: 360px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .editor-col.drag-over {
+      border-color: var(--primary);
+      background: #fdf6f7;
+    }
+    .editor-col-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .editor-col-header h3 { margin: 0; color: var(--primary); font-size: 1.1rem; font-weight: 800; }
+
+    .drag-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--ok);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+      margin-bottom: 0.85rem;
+      cursor: grab;
+      transition: box-shadow 0.12s ease;
+    }
+    .drag-card:hover { box-shadow: var(--shadow-sm); background: #fff; }
+    .drag-card:active { cursor: grabbing; }
+    .drag-card.dragging { opacity: 0.45; }
+    .drag-card.status-warn { border-left-color: var(--warn); }
+    .drag-card.status-err { border-left-color: var(--err); background: #fff8f8; }
+
+    .drag-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .drag-card-title { font-weight: 800; font-size: 0.96rem; }
+    .quick-nudge {
+      display: flex;
+      gap: 0.3rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .nudge-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nudge-btn:hover { background: var(--surface-alt); }
+
+    .drag-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+    .drag-controls label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .drag-controls input, .drag-controls select {
+      margin-top: 0.18rem;
+      padding: 0.32rem 0.4rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      background: #fff;
+      font-weight: 600;
+    }
+
+    .validation-msgs {
+      margin-top: 0.55rem;
+      font-size: 0.79rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .msg-ok { color: var(--ok); font-weight: 600; }
+    .msg-warn { color: var(--warn); font-weight: 700; }
+    .msg-err { color: var(--err); font-weight: 700; }
+
+    .pool-section {
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.3rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .pool-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #1e293b;
+      color: #fff;
+      padding: 0.75rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Print / Exportar a PDF */
+    .print-only-header { display: none; }
+    @media print {
+      body { background: #fff; color: #000; font-size: 11pt; }
+      header, .main-nav, .btn-link, #view-history, #view-editor, #toast { display: none !important; }
+      #view-linear { display: block !important; }
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #7c2231;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .print-only-header h1 { margin: 0; font-size: 16pt; color: #7c2231; }
+      .print-only-header p { margin: 0.2rem 0 0; font-size: 9.5pt; color: #444; }
+      main { margin: 0; padding: 0; max-width: 100%; }
+      .summary-bar { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1rem; }
+      .stat-card { box-shadow: none; border: 1px solid #ccc; padding: 0.5rem 0.75rem; }
+      .days-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .day-column { box-shadow: none; border: 1px solid #bbb; break-inside: avoid; }
+      .tl-item { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; padding: 0.5rem 0.7rem; margin-bottom: 0.5rem; }
+      .timeline-list { padding: 0.8rem 0.8rem 0.8rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>🏰 Viaje a Burgos &amp; Atapuerca</h1>
+          <p>11–13 de diciembre de 2026 · Guía interactiva y planificador fácil</p>
+        </div>
+        <div class="header-actions">
+          <button class="hdr-btn" onclick="saveManual()" title="Guardar los cambios actuales en este navegador">💾 Guardar ajustes</button>
+          <button class="hdr-btn" onclick="exportJSON()" title="Descargar un archivo con tu itinerario para enviarlo por WhatsApp o email">📤 Compartir plan</button>
+          <button class="hdr-btn" onclick="document.getElementById('import-file').click()" title="Cargar un archivo de plan compartido">📥 Cargar plan</button>
+          <input type="file" id="import-file" accept=".json" style="display:none" onchange="importJSON(event)" />
+          <button class="hdr-btn accent" onclick="exportPDF()">📄 Exportar a PDF</button>
+        </div>
+      </div>
+
+      <div class="weather-strip">
+        <span class="weather-pill">🌤️ Viernes 11: 2–9 °C (posible niebla)</span>
+        <span class="weather-pill">❄️ Sábado 12: 1–9 °C (frío seco en Atapuerca)</span>
+        <span class="weather-pill">☀️ Domingo 13: 4–9 °C (estable)</span>
+        <span class="weather-pill">🌇 Anochece a las 17:42 h</span>
+      </div>
+
+      <nav class="main-nav">
+        <button class="main-tab active" data-tab="linear">🕒 1. Itinerario por Horas</button>
+        <button class="main-tab" data-tab="history">📖 2. Historia de cada Sitio</button>
+        <button class="main-tab" data-tab="editor">🧩 3. Cambiar Horas y Días</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="print-only-header">
+      <h1>Itinerario Burgos &amp; Atapuerca (11–13 de diciembre de 2026)</h1>
+      <p>Previsión orientativa: 1–9 °C (abrigo de invierno). Anochece a las 17:42 h. Atapuerca requiere reserva previa (947 42 10 00).</p>
+    </div>
+
+    <!-- PESTAÑA 1: ITINERARIO LINEAL -->
+    <section id="view-linear" class="view-section active">
+      <div class="summary-bar" id="summary-bar"></div>
+      <div class="days-grid" id="linear-days-grid"></div>
+    </section>
+
+    <!-- PESTAÑA 2: HISTORIA POR PARADAS -->
+    <section id="view-history" class="view-section">
+      <div class="history-layout">
+        <aside class="stop-tabs-sidebar" id="history-sidebar"></aside>
+        <article class="stop-detail-card" id="history-detail"></article>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: EDITOR FÁCIL Y VALIDADOR -->
+    <section id="view-editor" class="view-section">
+      <div class="help-box">
+        <div>
+          <strong>👋 ¿Cómo cambiar el plan fácilmente?</strong>
+          <p>Puedes <strong>arrastrar cualquier tarjeta</strong> de un día a otro, o usar los botones rápidos <strong>«-15m / +15m»</strong> y los selectores de <strong>Día</strong> y <strong>Hora</strong>. El programa te avisa solo si algún sitio está cerrado a esa hora.</p>
+        </div>
+        <button class="btn btn-save" onclick="saveManual()">💾 Guardar mis ajustes</button>
+      </div>
+
+      <div class="toolbar-panel">
+        <div class="btn-group">
+          <span style="font-size:0.84rem;font-weight:700;color:var(--text-muted)">Planes listos para probar:</span>
+          <button class="btn" onclick="loadPreset('op1')">Opción 1 (Atapuerca + Aves Sáb.)</button>
+          <button class="btn" onclick="loadPreset('op2')">Opción 2 (Aves 09:30 + Atapuerca 12:00)</button>
+          <button class="btn btn-primary" onclick="loadPreset('op3')">Opción 3 (Base: Atapuerca+CAREX)</button>
+          <button class="btn" onclick="loadPreset('op4')">Opción 4 (Atapuerca Domingo)</button>
+        </div>
+      </div>
+
+      <div id="viability-banner" class="viability-banner ok"></div>
+      <div class="editor-board" id="editor-board"></div>
+
+      <div class="pool-section">
+        <strong>➕ ¿Falta algún sitio? Pulsa para añadirlo al itinerario:</strong>
+        <div class="pool-chips" id="pool-chips"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <script>
+    const PLACES = {
+      cordon: {
+        id: 'cordon',
+        name: 'Casa del Cordón',
+        zone: 'centro',
+        price: 0,
+        priceText: 'Gratis',
+        hoursText: 'Patio: L–V mañanas (11:30–14:00). Sala Cultural: desde 11:30',
+        defaultDuration: 35,
+        historyHtml: `
+          <h3>Quién y cuándo</h3>
+          <ul>
+            <li>Construida a finales del siglo XV (c. 1476–1497) por encargo de <strong>Pedro Fernández de Velasco</strong> (Condestable de Castilla) y su esposa <strong>Mencía de Mendoza</strong>. Trazada por <strong>Juan de Colonia</strong> y su hijo <strong>Simón de Colonia</strong>.</li>
+            <li><strong>El cordón de la fachada:</strong> Enorme cordón franciscano tallado en piedra que refleja la devoción de doña Mencía a San Francisco, combinado con los escudos nobiliarios y el sol de los Velasco.</li>
+          </ul>
+          <h3>Dos momentos de historia universal entre sus muros</h3>
+          <ul>
+            <li><strong>Recepción a Cristóbal Colón (abril de 1497):</strong> A su regreso del <em>segundo viaje a América</em>, los Reyes Católicos lo recibieron aquí. Colón llegó con indígenas, aves exóticas y oro; los reyes le ofrecieron sentarse ante ellos.</li>
+            <li><strong>Muerte de Felipe el Hermoso (25 de septiembre de 1506):</strong> Alojado aquí junto a <strong>Juana I de Castilla</strong>, Felipe I jugó un partido de pelota, se acaloró y bebió agua muy fría. Murió con 28 años y desde aquí partió el célebre cortejo fúnebre nocturno de Juana la Loca por Castilla.</li>
+          </ul>
+        `,
+        validate(day, startMin, endMin) {
+          const issues = [];
+          if (day !== 'fri') {
+            issues.push({ level: 'err', text: 'El patio interior (CaixaBank) solo abre entre semana por la mañana (viernes).' });
+          } else if (startMin < 9 * 60 || endMin > 14 * 60) {
+            issues.push({ level: 'warn', text: 'Asegúrate de entrar al patio por la mañana (antes de las 14:00).' });
+          }
+          return issues;
+        }
+      },
+      plaza_espolon: {
+        id: 'plaza_espolon',
+        name: 'Plaza Mayor y Paseo del Espolón',
+        zone: 'centro',
+        price: 0,
+        priceText: 'Gratis',
+        hoursText: 'Espacio público abierto (24 h)',
+        defaultDuration: 30,
+        historyHtml: `
+          <h3>Plaza Mayor</h3>
+          <ul>
+            <li>Diseñada en el siglo XVIII sobre el antiguo Mercado Menor. Destaca por su <strong>planta irregular</strong> (casi poligonal, nada simétrica).</li>
+            <li>La preside el <strong>Ayuntamiento neoclásico</strong> (1791) y, en el centro, la estatua de <strong>Carlos III</strong> (regalo de 1784).</li>
+          </ul>
+          <h3>Paseo del Espolón</h3>
+          <ul>
+            <li>El salón urbano más elegante de Burgos, trazado a finales del s. XVIII junto al río Arlanzón.</li>
+            <li><strong>Qué mirar:</strong> La bóveda natural de <strong>plátanos de sombra entrelazados</strong>, el edificio del <strong>Consulado del Mar</strong> (fundado en 1494 por Isabel la Católica para controlar el comercio de lana merina hacia Flandes) y los <strong>"Cuatro Reyes"</strong> (estatuas sobrantes del Palacio Real de Madrid).</li>
+          </ul>
+        `,
+        validate() { return []; }
+      },
+      arco_puentes: {
+        id: 'arco_puentes',
+        name: 'Arco de Santa María y Puentes',
+        zone: 'centro',
+        price: 0,
+        priceText: 'Gratis',
+        hoursText: 'Interior Arco: 11:00–14:00 y 17:00–21:00 aprox. Puentes: 24 h',
+        defaultDuration: 40,
+        historyHtml: `
+          <h3>Arco de Santa María (1536–1553)</h3>
+          <ul>
+            <li>Antigua puerta medieval de la muralla transformada por Juan de Vallejo y Francisco de Colonia en un <strong>arco triunfal renacentista</strong> para congraciarse con <strong>Carlos V</strong> tras los Comuneros.</li>
+            <li><strong>Los 6 personajes de la fachada:</strong> Fila inferior (orígenes y justicia): <em>Nuño Rasura</em>, <em>Diego Porcelos (884)</em> y <em>Laín Calvo</em>. Fila superior (poder y épica): <em>El Cid</em>, <em>Carlos V</em> y <em>Fernán González</em>. Arriba: Santa María la Mayor.</li>
+            <li><strong>Interior:</strong> Sala de Poridad, mural de Vela Zanetti y Museo de Farmacia.</li>
+          </ul>
+          <h3>Puentes de Santa María y San Pablo</h3>
+          <ul>
+            <li><strong>Puente de San Pablo (1955):</strong> Alberga la <strong>Vía Cidiana</strong>, ocho esculturas de Joaquín Lucarini del <em>Cantar de mío Cid</em> que escoltan hasta la estatua ecuestre del Cid.</li>
+          </ul>
+        `,
+        validate(day, startMin, endMin) {
+          const inMorning = startMin >= 11 * 60 && endMin <= 14 * 60;
+          const inAfternoon = startMin >= 17 * 60 && endMin <= 21 * 60;
+          if (!inMorning && !inAfternoon) {
+            return [{ level: 'warn', text: 'El interior del Arco suele abrir 11:00–14:00 y 17:00–21:00; fuera de esa franja solo se ve por fuera.' }];
+          }
+          return [];
+        }
+      },
+      comida: {
+        id: 'comida',
+        name: 'Comida / Tapeo',
+        zone: 'centro',
+        price: 0,
+        priceText: 'Según consumo',
+        hoursText: '13:00 – 16:00 recomendado',
+        defaultDuration: 95,
+        historyHtml: `
+          <h3>Gastronomía burgalesa imprescindible</h3>
+          <ul>
+            <li><strong>Zonas recomendadas:</strong> Calle San Lorenzo, Calle Sombrerería, Plaza de la Flora (Huerto del Rey) o Llana de Afuera/Adentro.</li>
+            <li><strong>Imprescindibles:</strong> Morcilla de Burgos, <em>cojonudos</em> y <em>cojonudas</em>, champiñones a la plancha, queso fresco de Burgos, lechazo asado y vinos Ribera del Duero o Arlanza.</li>
+          </ul>
+        `,
+        validate(day, startMin) {
+          if (startMin < 12 * 60 + 45 || startMin > 15 * 60 + 30) {
+            return [{ level: 'warn', text: 'Horario poco habitual para comer (ideal entre 13:00 y 15:30).' }];
+          }
+          return [];
+        }
+      },
+      catedral: {
+        id: 'catedral',
+        name: 'Catedral de Burgos (+ Santa Águeda)',
+        zone: 'centro',
+        price: 11,
+        priceText: '11 €',
+        hoursText: 'Invierno: 09:30–18:00 (permanencia hasta 19:00)',
+        defaultDuration: 125,
+        historyHtml: `
+          <h3>Historia y arquitectura</h3>
+          <ul>
+            <li><strong>1221:</strong> Primera piedra puesta por <strong>Fernando III el Santo</strong> y el obispo <strong>Mauricio</strong>. Declarada Patrimonio de la Humanidad individual en <strong>1984</strong>.</li>
+            <li><strong>Saga Colonia y Siloé:</strong> Agujas caladas de <em>Juan de Colonia</em> (s. XV), Renacimiento de <em>Diego de Siloé</em> (s. XVI).</li>
+          </ul>
+          <h3>Las 5 paradas obligatorias dentro</h3>
+          <ul>
+            <li><strong>Capilla del Condestable (1482):</strong> Obra cumbre de Simón de Colonia con bóveda estrellada calada.</li>
+            <li><strong>Escalera Dorada (1519):</strong> Diego de Siloé; inspiró la escalera de la Ópera de París.</li>
+            <li><strong>Cimborrio (1568):</strong> Linterna octogonal plateresca de Juan de Vallejo.</li>
+            <li><strong>Tumbas del Cid y Jimena (1921):</strong> Bajo el cimborrio (buscar también el <em>Cofre del Cid</em>).</li>
+            <li><strong>El Papamoscas y Martinillo:</strong> Autómata que da las horas en punto abriendo la boca.</li>
+          </ul>
+          <h3>Al lado: Iglesia de Santa Águeda (Santa Gadea)</h3>
+          <ul>
+            <li>Escenario de la legendaria <strong>Jura de Santa Gadea (~1072)</strong>, donde El Cid hizo jurar a Alfonso VI sobre un cerrojo de hierro que no había participado en la muerte de su hermano Sancho II.</li>
+          </ul>
+        `,
+        validate(day, startMin, endMin) {
+          if (startMin < 9 * 60 + 30 || startMin >= 18 * 60 || endMin > 19 * 60) {
+            return [{ level: 'err', text: 'Catedral cerrada: taquilla 09:30–18:00 y desalojo a las 19:00.' }];
+          }
+          if (endMin > 18 * 60) {
+            return [{ level: 'warn', text: 'Entra antes de las 18:00 (cierre de taquilla); permanencia hasta 19:00.' }];
+          }
+          return [];
+        }
+      },
+      san_nicolas: {
+        id: 'san_nicolas',
+        name: 'Iglesia de San Nicolás de Bari',
+        zone: 'centro',
+        price: 4,
+        priceText: '4 € (3 € red.)',
+        hoursText: 'Abierta hasta las 19:00',
+        defaultDuration: 35,
+        historyHtml: `
+          <h3>El retablo de piedra</h3>
+          <ul>
+            <li>A 2 minutos de la Catedral, sobria por fuera pero con una de las mayores joyas escultóricas de España.</li>
+            <li><strong>Retablo mayor de piedra caliza de Hontoria (c. 1503–1505):</strong> Mide <strong>15,5 metros de altura</strong>, tallado por <strong>Francisco de Colonia</strong> y financiado por el mercader Gonzalo López de Polanco.</li>
+            <li>Cuenta con <strong>más de 460 figuras</strong> talladas con minuciosidad de orfebrería.</li>
+          </ul>
+        `,
+        validate(day, startMin, endMin) {
+          if (endMin > 19 * 60 || startMin < 10 * 60) {
+            return [{ level: 'err', text: 'San Nicolás de Bari cierra a las 19:00.' }];
+          }
+          return [];
+        }
+      },
+      atapuerca: {
+        id: 'atapuerca',
+        name: 'Yacimientos de Atapuerca',
+        zone: 'atapuerca',
+        price: 8,
+        priceText: '8 € (7 € red.)',
+        hoursText: 'Sáb y Dom: pases 10:00, 11:00, 12:00 y 13:00 (Vie: solo 11:00). Duración 1,5 h',
+        defaultDuration: 90,
+        historyHtml: `
+          <h3>Prehistoria en la Sierra de Atapuerca</h3>
+          <ul>
+            <li><strong>1,2 millones de años de historia humana:</strong> A ~23 km de Burgos, la Trinchera del Ferrocarril dejó al descubierto cuevas rellenas de sedimentos fósiles excepcionales.</li>
+            <li><strong>Sima del Elefante y Gran Dolina:</strong> Restos del <em>Homo antecessor</em> (~850.000 años), con el primer caso documentado de canibalismo en Europa.</li>
+            <li><strong>Logística clave:</strong> No se sube en coche particular; la visita es guiada en autobús desde el centro de recepción (CAREX/CAYAC) con <strong>reserva previa obligatoria</strong> (947 42 10 00).</li>
+          </ul>
+        `,
+        validate(day, startMin) {
+          const validSatSun = [10 * 60, 11 * 60, 12 * 60, 13 * 60];
+          if (day === 'fri') {
+            if (startMin !== 11 * 60) {
+              return [{ level: 'err', text: 'Los viernes de diciembre solo hay pase a las 11:00.' }];
+            }
+          } else if (!validSatSun.includes(startMin)) {
+            return [{ level: 'err', text: 'Los pases guiados en autobús salen exactamente a las 10:00, 11:00, 12:00 o 13:00.' }];
+          }
+          return [];
+        }
+      },
+      carex: {
+        id: 'carex',
+        name: 'CAREX (Arqueología Experimental)',
+        zone: 'atapuerca',
+        price: 7,
+        priceText: '7 € (5,50 € red.)',
+        hoursText: 'Mar–Dom: 09:30–15:00 (~1 h)',
+        defaultDuration: 60,
+        historyHtml: `
+          <h3>Centro de Arqueología Experimental (CAREX)</h3>
+          <ul>
+            <li>Situado junto a la localidad de Atapuerca, es el punto de salida hacia los yacimientos y un museo vivo al aire libre y bajo cubierta.</li>
+            <li>Permite ver y probar técnicas prehistóricas reales: talla de sílex, encendido de fuego, tiro con propulsor y evolución tecnológica del Paleolítico al Neolítico.</li>
+          </ul>
+        `,
+        validate(day, startMin, endMin) {
+          if (startMin < 9 * 60 + 30 || endMin > 15 * 60) {
+            return [{ level: 'err', text: 'El CAREX abre de 09:30 a 15:00.' }];
+          }
+          return [];
+        }
+      },
+      fuentes_blancas: {
+        id: 'fuentes_blancas',
+        name: 'Parque y Humedal de Fuentes Blancas',
+        zone: 'este',
+        price: 0,
+        priceText: 'Gratis',
+        hoursText: 'Abierto 24 h (visitar con luz de día, ocaso 17:42)',
+        defaultDuration: 55,
+        historyHtml: `
+          <h3>El pulmón verde del Arlanzón</h3>
+          <ul>
+            <li>Al este de la ciudad, junto a la Cartuja de Miraflores. Su <strong>humedal</strong> ocupa un antiguo meandro abandonado del río Arlanzón con lagunas, nenúfares amarillos, sauces y chopos.</li>
+            <li><strong>Aves en libertad:</strong> Ánades reales, garzas reales, fochas, pollas de agua y, con suerte, martines pescadores y pájaros carpinteros.</li>
+          </ul>
+        `,
+        validate(day, startMin, endMin) {
+          if (endMin > 17 * 60 + 42) {
+            return [{ level: 'warn', text: 'Anochece a las 17:42 h; conviene terminar el paseo por el humedal antes.' }];
+          }
+          return [];
+        }
+      },
+      cartuja: {
+        id: 'cartuja',
+        name: 'Cartuja de Miraflores',
+        zone: 'este',
+        price: 5,
+        priceText: '5 € (audioguía incl.)',
+        hoursText: 'Vie/Sáb: 10:15–15:00 y 16:00–18:00 · Dom: 11:00–15:00 y 16:00–18:00',
+        defaultDuration: 70,
+        historyHtml: `
+          <h3>Panteón Real de Isabel la Católica</h3>
+          <ul>
+            <li>Antiguo palacio de Enrique III cedido por <strong>Juan II</strong> (1441) y reconstruido por su hija <strong>Isabel la Católica</strong> como panteón de sus padres.</li>
+            <li><strong>Sepulcro de Juan II e Isabel de Portugal (Gil de Siloé, 1489–1493):</strong> Tallado en alabastro con forma de <strong>estrella de ocho puntas</strong>.</li>
+            <li><strong>Retablo Mayor (1496–1499):</strong> Diseño circular único; según la leyenda, dorado con el <strong>primer oro de América</strong>.</li>
+            <li><strong>San Bruno (Manuel Pereira, s. XVII):</strong> Felipe IV dijo <em>«No le falta más que hablar»</em>; respuesta: <em>«No habla porque es cartujo»</em>.</li>
+          </ul>
+        `,
+        validate(day, startMin, endMin) {
+          const morningStart = day === 'sun' ? 11 * 60 : 10 * 60 + 15;
+          const inMorning = startMin >= morningStart && endMin <= 15 * 60;
+          const inAfternoon = startMin >= 16 * 60 && endMin <= 18 * 60;
+          if (!inMorning && !inAfternoon) {
+            return [{ level: 'err', text: `Cartuja cerrada en esa franja (abre ${day === 'sun' ? '11:00' : '10:15'}–15:00 y 16:00–18:00).` }];
+          }
+          return [];
+        }
+      },
+      meh: {
+        id: 'meh',
+        name: 'Museo de la Evolución Humana (MEH)',
+        zone: 'centro',
+        price: 6,
+        priceText: '6 € (4 € red.)',
+        hoursText: 'Vie/Sáb: continuo 10:00–20:00 · Dom: 10:00–15:00',
+        defaultDuration: 120,
+        historyHtml: `
+          <h3>El museo de Atapuerca en Burgos</h3>
+          <ul>
+            <li>Inaugurado en <strong>2010</strong> por <strong>Juan Navarro Baldeweg</strong> como una caja de luz acristalada mirando hacia Atapuerca.</li>
+            <li><strong>Planta -1 (Fósiles originales):</strong> <em>Homo antecessor</em> de Gran Dolina (~850.000 años) y los pre-neandertales de la <strong>Sima de los Huesos</strong> (~430.000 años): <strong>Miguelón (Cráneo nº 5)</strong> y el bifaz rojo <strong>Excalibur</strong>.</li>
+            <li><strong>Plantas 0, 1 y 2:</strong> Réplica del HMS Beagle, figuras hiperrealistas de Elisabeth Daynès, cultura/fuego y ecosistemas.</li>
+          </ul>
+        `,
+        validate(day, startMin, endMin) {
+          const close = day === 'sun' ? 15 * 60 : 20 * 60;
+          if (startMin < 10 * 60 || endMin > close) {
+            return [{ level: 'err', text: `MEH cerrado: ${day === 'sun' ? 'los domingos cierra a las 15:00' : 'abre de 10:00 a 20:00'}.` }];
+          }
+          return [];
+        }
+      },
+      castillo: {
+        id: 'castillo',
+        name: 'Castillo de Burgos y Mirador',
+        zone: 'cerro',
+        price: 0,
+        priceText: 'Gratis',
+        hoursText: 'Todos los días: 10:00–18:00 (último acceso 17:30)',
+        defaultDuration: 45,
+        historyHtml: `
+          <h3>Fortaleza del Cerro de San Miguel</h3>
+          <ul>
+            <li><strong>Origen (884):</strong> Torre defensiva de <strong>Diego Rodríguez Porcelos</strong>. Reforzado por Alfonso X y convertido en palacio por Enrique IV.</li>
+            <li><strong>Ingeniería de asedio:</strong> Pozo de 61 m y galerías (<em>Cueva del Moro</em>), actualmente cerrados temporalmente tras la reapertura parcial de 2026 (recinto y pasarelas visitables gratis).</li>
+            <li><strong>Voladura de 1813:</strong> El 13 de junio de 1813 los franceses lo volaron al retirarse, matando a >200 soldados propios y reventando las vidrieras góticas de la Catedral.</li>
+          </ul>
+        `,
+        validate(day, startMin, endMin) {
+          if (startMin < 10 * 60 || startMin > 17 * 60 + 30 || endMin > 18 * 60) {
+            return [{ level: 'err', text: 'Castillo cerrado: horario 10:00–18:00 (último acceso 17:30).' }];
+          }
+          return [];
+        }
+      },
+      aves: {
+        id: 'aves',
+        name: 'Centro de Biodiversidad (Aves)',
+        zone: 'cerro',
+        price: 0,
+        priceText: 'Gratis',
+        hoursText: 'Vie: 09:00–16:00 · Sáb: 09:00–17:00 (guiada 12:00) · Dom: 09:00–15:00',
+        defaultDuration: 55,
+        historyHtml: `
+          <h3>Aves y rapaces en el Cerro de San Miguel</h3>
+          <ul>
+            <li><strong>Ubicación real:</strong> En lo alto del Cerro de San Miguel, pegado al Castillo (Carretera del Castillo, 12), no en Fuentes Blancas.</li>
+            <li><strong>Qué se ve:</strong> Aviario y espacio zoológico con <strong>aves rapaces irrecuperables</strong> (buitre leonado, búho real, águilas calzada y culebrera, cernícalo, gavilán) y fauna/flora de la provincia.</li>
+          </ul>
+        `,
+        validate(day, startMin, endMin) {
+          const close = day === 'fri' ? 16 * 60 : (day === 'sat' ? 17 * 60 : 15 * 60);
+          if (startMin < 9 * 60 || endMin > close) {
+            return [{ level: 'err', text: `Centro de Biodiversidad cerrado a esa hora (cierra a las ${Math.floor(close / 60)}:00).` }];
+          }
+          if (day === 'sat' && startMin !== 12 * 60) {
+            return [{ level: 'ok', text: 'Visita por libre (la guiada de los sábados es a las 12:00).' }];
+          }
+          return [];
+        }
+      },
+      huelgas: {
+        id: 'huelgas',
+        name: 'Monasterio de Las Huelgas',
+        zone: 'huelgas',
+        price: 9,
+        priceText: '9 €',
+        hoursText: 'Vie/Sáb: 10:00–14:00 y 16:00–18:30 · Dom: 10:30–15:00 (último acceso 14:00)',
+        defaultDuration: 75,
+        historyHtml: `
+          <h3>Panteón Real y Abadía Cisterciense</h3>
+          <ul>
+            <li>Fundado en <strong>1187</strong> por <strong>Alfonso VIII y Leonor de Plantagenet</strong> como panteón real y abadía femenina con enorme poder político (su abadesa tenía jurisdicción casi episcopal).</li>
+            <li>Conserva el célebre <strong>Pendón de las Navas de Tolosa (1212)</strong>, trofeo almohade.</li>
+            <li>Visita obligatoriamente guiada (~1 h; recomendable reservar online en Patrimonio Nacional).</li>
+          </ul>
+        `,
+        validate(day, startMin, endMin) {
+          if (day === 'sun') {
+            if (startMin < 10 * 60 + 30 || startMin > 14 * 60 || endMin > 15 * 60) {
+              return [{ level: 'err', text: 'Domingos en Las Huelgas: 10:30–15:00 (último pase/taquilla 14:00).' }];
+            }
+          } else {
+            const inM = startMin >= 10 * 60 && endMin <= 14 * 60;
+            const inA = startMin >= 16 * 60 && endMin <= 18 * 60 + 30;
+            if (!inM && !inA) {
+              return [{ level: 'err', text: 'Las Huelgas cerrado: Vie/Sáb abre 10:00–14:00 y 16:00–18:30.' }];
+            }
+          }
+          return [];
+        }
+      },
+      isla: {
+        id: 'isla',
+        name: 'Paseo de la Isla y compras',
+        zone: 'centro',
+        price: 0,
+        priceText: 'Gratis',
+        hoursText: 'Espacio público abierto (24 h)',
+        defaultDuration: 60,
+        historyHtml: `
+          <h3>Jardín romántico del Arlanzón</h3>
+          <ul>
+            <li>Paseo botánico del siglo XIX junto al río Arlanzón, salpicado de monumentos trasladados de la provincia (portadas románicas, arcos de Castilfalé, fuente).</li>
+            <li>Ideal como despedida tranquila y para comprar morcilla, queso de Burgos o yemas antes del regreso.</li>
+          </ul>
+        `,
+        validate() { return []; }
+      }
+    };
+
+    const PRESETS = {
+      op3: [
+        { uid: 'v1', placeId: 'cordon', day: 'fri', start: '11:30', duration: 35 },
+        { uid: 'v2', placeId: 'plaza_espolon', day: 'fri', start: '12:10', duration: 30 },
+        { uid: 'v3', placeId: 'arco_puentes', day: 'fri', start: '12:45', duration: 40 },
+        { uid: 'v4', placeId: 'comida', day: 'fri', start: '13:30', duration: 105 },
+        { uid: 'v5', placeId: 'catedral', day: 'fri', start: '15:30', duration: 130 },
+        { uid: 'v6', placeId: 'san_nicolas', day: 'fri', start: '17:45', duration: 35 },
+        { uid: 's1', placeId: 'atapuerca', day: 'sat', start: '10:00', duration: 90 },
+        { uid: 's2', placeId: 'carex', day: 'sat', start: '11:30', duration: 60 },
+        { uid: 's3', placeId: 'comida', day: 'sat', start: '13:05', duration: 100 },
+        { uid: 's4', placeId: 'fuentes_blancas', day: 'sat', start: '15:00', duration: 60 },
+        { uid: 's5', placeId: 'cartuja', day: 'sat', start: '16:05', duration: 70 },
+        { uid: 's6', placeId: 'meh', day: 'sat', start: '17:30', duration: 135 },
+        { uid: 'd1', placeId: 'castillo', day: 'sun', start: '10:00', duration: 45 },
+        { uid: 'd2', placeId: 'aves', day: 'sun', start: '10:45', duration: 45 },
+        { uid: 'd3', placeId: 'huelgas', day: 'sun', start: '12:00', duration: 75 },
+        { uid: 'd4', placeId: 'isla', day: 'sun', start: '13:20', duration: 45 }
+      ],
+      op1: [
+        { uid: 'v1', placeId: 'cordon', day: 'fri', start: '11:30', duration: 35 },
+        { uid: 'v2', placeId: 'plaza_espolon', day: 'fri', start: '12:10', duration: 30 },
+        { uid: 'v3', placeId: 'arco_puentes', day: 'fri', start: '12:45', duration: 40 },
+        { uid: 'v4', placeId: 'comida', day: 'fri', start: '13:30', duration: 105 },
+        { uid: 'v5', placeId: 'catedral', day: 'fri', start: '15:30', duration: 130 },
+        { uid: 'v6', placeId: 'san_nicolas', day: 'fri', start: '17:45', duration: 35 },
+        { uid: 's1', placeId: 'atapuerca', day: 'sat', start: '10:00', duration: 90 },
+        { uid: 's2', placeId: 'aves', day: 'sat', start: '12:00', duration: 60 },
+        { uid: 's3', placeId: 'castillo', day: 'sat', start: '13:00', duration: 45 },
+        { uid: 's4', placeId: 'comida', day: 'sat', start: '13:55', duration: 80 },
+        { uid: 's5', placeId: 'fuentes_blancas', day: 'sat', start: '15:25', duration: 40 },
+        { uid: 's6', placeId: 'cartuja', day: 'sat', start: '16:10', duration: 70 },
+        { uid: 's7', placeId: 'meh', day: 'sat', start: '17:35', duration: 130 },
+        { uid: 'd1', placeId: 'huelgas', day: 'sun', start: '11:00', duration: 75 },
+        { uid: 'd2', placeId: 'isla', day: 'sun', start: '12:20', duration: 65 }
+      ],
+      op2: [
+        { uid: 'v1', placeId: 'cordon', day: 'fri', start: '11:30', duration: 35 },
+        { uid: 'v2', placeId: 'plaza_espolon', day: 'fri', start: '12:10', duration: 30 },
+        { uid: 'v3', placeId: 'arco_puentes', day: 'fri', start: '12:45', duration: 40 },
+        { uid: 'v4', placeId: 'comida', day: 'fri', start: '13:30', duration: 105 },
+        { uid: 'v5', placeId: 'catedral', day: 'fri', start: '15:30', duration: 130 },
+        { uid: 'v6', placeId: 'san_nicolas', day: 'fri', start: '17:45', duration: 35 },
+        { uid: 's1', placeId: 'aves', day: 'sat', start: '09:30', duration: 45 },
+        { uid: 's2', placeId: 'castillo', day: 'sat', start: '10:15', duration: 45 },
+        { uid: 's3', placeId: 'atapuerca', day: 'sat', start: '12:00', duration: 90 },
+        { uid: 's4', placeId: 'comida', day: 'sat', start: '13:55', duration: 95 },
+        { uid: 's5', placeId: 'cartuja', day: 'sat', start: '16:00', duration: 75 },
+        { uid: 's6', placeId: 'meh', day: 'sat', start: '17:30', duration: 135 },
+        { uid: 'd1', placeId: 'huelgas', day: 'sun', start: '11:00', duration: 75 },
+        { uid: 'd2', placeId: 'isla', day: 'sun', start: '12:20', duration: 65 }
+      ],
+      op4: [
+        { uid: 'v1', placeId: 'cordon', day: 'fri', start: '11:30', duration: 35 },
+        { uid: 'v2', placeId: 'plaza_espolon', day: 'fri', start: '12:10', duration: 30 },
+        { uid: 'v3', placeId: 'arco_puentes', day: 'fri', start: '12:45', duration: 40 },
+        { uid: 'v4', placeId: 'comida', day: 'fri', start: '13:30', duration: 105 },
+        { uid: 'v5', placeId: 'catedral', day: 'fri', start: '15:30', duration: 130 },
+        { uid: 'v6', placeId: 'san_nicolas', day: 'fri', start: '17:45', duration: 35 },
+        { uid: 's1', placeId: 'castillo', day: 'sat', start: '10:30', duration: 60 },
+        { uid: 's2', placeId: 'aves', day: 'sat', start: '12:00', duration: 60 },
+        { uid: 's3', placeId: 'comida', day: 'sat', start: '13:10', duration: 95 },
+        { uid: 's4', placeId: 'fuentes_blancas', day: 'sat', start: '15:00', duration: 55 },
+        { uid: 's5', placeId: 'cartuja', day: 'sat', start: '16:00', duration: 75 },
+        { uid: 's6', placeId: 'meh', day: 'sat', start: '17:35', duration: 130 },
+        { uid: 'd1', placeId: 'atapuerca', day: 'sun', start: '10:00', duration: 90 },
+        { uid: 'd2', placeId: 'isla', day: 'sun', start: '12:15', duration: 75 }
+      ]
+    };
+
+    const DAY_INFO = {
+      fri: { title: 'Viernes 11 de diciembre', sub: 'A pie por el centro · 2–9 °C' },
+      sat: { title: 'Sábado 12 de diciembre', sub: 'Atapuerca + Este + MEH · 1–9 °C' },
+      sun: { title: 'Domingo 13 de diciembre', sub: 'Cerro + Las Huelgas · 4–9 °C' }
+    };
+
+    const STORAGE_KEY = 'burgos_itinerary_v2';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(PRESETS.op3);
+    let selectedHistoryId = 'atapuerca';
+    let draggedUid = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function toMin(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+    function toHHMM(min) {
+      const clamped = Math.max(0, Math.min(23 * 60 + 55, min));
+      const h = Math.floor(clamped / 60);
+      const m = clamped % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function travelMinutesBetween(zoneA, zoneB) {
+      if (zoneA === zoneB) return 0;
+      if (zoneA === 'atapuerca' || zoneB === 'atapuerca') return 25;
+      if (zoneA === 'este' || zoneB === 'este') return 12;
+      if (zoneA === 'huelgas' || zoneB === 'huelgas') return 10;
+      if (zoneA === 'cerro' || zoneB === 'cerro') return 10;
+      return 5;
+    }
+
+    function validateDay(dayItems) {
+      const sorted = [...dayItems].sort((a, b) => toMin(a.start) - toMin(b.start));
+      const results = {};
+      sorted.forEach((item, idx) => {
+        const place = PLACES[item.placeId];
+        const s = toMin(item.start);
+        const e = s + Number(item.duration);
+        const msgs = [...place.validate(item.day, s, e)];
+
+        if (idx > 0) {
+          const prev = sorted[idx - 1];
+          const prevEnd = toMin(prev.start) + Number(prev.duration);
+          const prevZone = PLACES[prev.placeId].zone;
+          const reqTravel = travelMinutesBetween(prevZone, place.zone);
+          const gap = s - prevEnd;
+          if (gap < 0) {
+            msgs.push({ level: 'err', text: `Se pisa ${Math.abs(gap)} min con "${PLACES[prev.placeId].name}".` });
+          } else if (gap < reqTravel) {
+            msgs.push({ level: 'warn', text: `Margen justo (${gap} min) tras "${PLACES[prev.placeId].name}"; en coche hacen falta ~${reqTravel} min.` });
+          }
+        }
+
+        let status = 'ok';
+        if (msgs.some(m => m.level === 'err')) status = 'err';
+        else if (msgs.some(m => m.level === 'warn')) status = 'warn';
+        results[item.uid] = { status, msgs, startMin: s, endMin: e };
+      });
+      return { sorted, results };
+    }
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function saveManual() {
+      persistState();
+      showToast('✅ Ajustes guardados en este navegador');
+    }
+
+    function exportJSON() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'itinerario_burgos_guardado.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📤 Archivo de itinerario descargado');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed) && parsed.every(x => x.placeId && PLACES[x.placeId])) {
+            state = parsed;
+            renderAll();
+            showToast('📥 Plan cargado correctamente');
+          } else {
+            showToast('❌ El archivo no tiene un formato válido');
+          }
+        } catch {
+          showToast('❌ Error al leer el archivo');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function exportPDF() {
+      switchMainTab('linear');
+      setTimeout(() => window.print(), 120);
+    }
+
+    function renderAll() {
+      persistState();
+      renderLinear();
+      renderHistorySidebar();
+      renderHistoryDetail();
+      renderEditor();
+    }
+
+    function renderLinear() {
+      const days = ['fri', 'sat', 'sun'];
+      let totalCost = 0;
+      let totalStops = 0;
+      let errCount = 0;
+      let warnCount = 0;
+
+      const grid = document.getElementById('linear-days-grid');
+      grid.innerHTML = '';
+
+      days.forEach(d => {
+        const items = state.filter(x => x.day === d);
+        const { sorted, results } = validateDay(items);
+        let dayCost = 0;
+        sorted.forEach(it => {
+          dayCost += PLACES[it.placeId].price;
+          totalStops++;
+          const st = results[it.uid].status;
+          if (st === 'err') errCount++;
+          if (st === 'warn') warnCount++;
+        });
+        totalCost += dayCost;
+
+        const col = document.createElement('div');
+        col.className = 'day-column';
+        col.innerHTML = `
+          <div class="day-header">
+            <div>
+              <h2>${DAY_INFO[d].title}</h2>
+              <div class="day-meta">${DAY_INFO[d].sub}</div>
+            </div>
+            <span class="badge badge-price">${dayCost} € / pers.</span>
+          </div>
+          <div class="timeline-list" id="tl-${d}"></div>
+        `;
+        const list = col.querySelector(`#tl-${d}`);
+        let sunsetInserted = false;
+
+        sorted.forEach(it => {
+          const p = PLACES[it.placeId];
+          const res = results[it.uid];
+          if (!sunsetInserted && res.startMin >= 17 * 60 + 42) {
+            const sm = document.createElement('div');
+            sm.className = 'sunset-marker';
+            sm.textContent = '🌇 17:42 h · Anochece en Burgos';
+            list.appendChild(sm);
+            sunsetInserted = true;
+          }
+
+          const card = document.createElement('div');
+          card.className = `tl-item status-${res.status}`;
+          const statusBadge = res.status === 'err'
+            ? '<span class="badge badge-err">❌ Conflicto</span>'
+            : (res.status === 'warn' ? '<span class="badge badge-warn">⚠️ Ajustado</span>' : '<span class="badge badge-ok">✓ Viable</span>');
+
+          card.innerHTML = `
+            <div class="tl-time-row">
+              <span class="tl-time">${it.start} – ${toHHMM(res.endMin)}</span>
+              <div>
+                <span class="badge badge-price">${p.priceText}</span>
+                ${statusBadge}
+              </div>
+            </div>
+            <div class="tl-title">${p.name}</div>
+            <div class="tl-desc">${p.hoursText}</div>
+            <div>
+              <button class="btn-link" onclick="openHistoryTab('${p.id}')">📖 Leer historia y detalles</button>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+
+        grid.appendChild(col);
+      });
+
+      document.getElementById('summary-bar').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Paradas del viaje</div>
+          <div class="stat-value">${totalStops} visitas</div>
+          <div class="stat-sub">Viernes, Sábado y Domingo</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Entradas estimadas</div>
+          <div class="stat-value">${totalCost} € / persona</div>
+          <div class="stat-sub">Sin contar comidas ni parking</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Comprobación automática</div>
+          <div class="stat-value">${errCount === 0 ? '✅ Todo viable' : `❌ ${errCount} conflictos`}</div>
+          <div class="stat-sub">${warnCount} avisos de margen o luz</div>
+        </div>
+      `;
+    }
+
+    function openHistoryTab(placeId) {
+      selectedHistoryId = placeId;
+      switchMainTab('history');
+      renderHistorySidebar();
+      renderHistoryDetail();
+    }
+
+    function renderHistorySidebar() {
+      const sb = document.getElementById('history-sidebar');
+      sb.innerHTML = '';
+      Object.values(PLACES).forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = `stop-tab-btn ${p.id === selectedHistoryId ? 'active' : ''}`;
+        btn.innerHTML = `<span>${p.name}</span><small>${p.priceText}</small>`;
+        btn.onclick = () => {
+          selectedHistoryId = p.id;
+          renderHistorySidebar();
+          renderHistoryDetail();
+        };
+        sb.appendChild(btn);
+      });
+    }
+
+    function renderHistoryDetail() {
+      const list = Object.values(PLACES);
+      const idx = list.findIndex(x => x.id === selectedHistoryId);
+      const p = list[idx];
+      const prev = idx > 0 ? list[idx - 1] : null;
+      const next = idx < list.length - 1 ? list[idx + 1] : null;
+
+      const scheduled = state.filter(x => x.placeId === p.id);
+      const schedText = scheduled.length
+        ? scheduled.map(s => `${DAY_INFO[s.day].title.split(' ')[0]} ${s.start}`).join(', ')
+        : 'No incluida actualmente en tu plan';
+
+      document.getElementById('history-detail').innerHTML = `
+        <div class="stop-detail-header">
+          <div>
+            <h2>${p.name}</h2>
+            <small style="color:var(--text-muted)">En tu itinerario: <strong>${schedText}</strong></small>
+          </div>
+          <span class="badge badge-price" style="font-size:0.9rem;padding:0.35rem 0.8rem;">${p.priceText}</span>
+        </div>
+        <div class="stop-logistics-box">
+          <div><strong>🕒 Horario habitual:</strong><br/>${p.hoursText}</div>
+          <div><strong>⏱️ Duración recomendada:</strong><br/>${p.defaultDuration} min</div>
+          <div><strong>📍 Zona:</strong><br/>${p.zone.toUpperCase()}</div>
+        </div>
+        <div class="history-content">${p.historyHtml}</div>
+        <div class="history-nav-footer">
+          ${prev ? `<button class="btn" onclick="openHistoryTab('${prev.id}')">← ${prev.name}</button>` : '<span></span>'}
+          ${next ? `<button class="btn btn-primary" onclick="openHistoryTab('${next.id}')">${next.name} →</button>` : '<span></span>'}
+        </div>
+      `;
+    }
+
+    function renderEditor() {
+      const board = document.getElementById('editor-board');
+      board.innerHTML = '';
+      let totalErr = 0;
+      let totalWarn = 0;
+
+      ['fri', 'sat', 'sun'].forEach(d => {
+        const items = state.filter(x => x.day === d);
+        const { sorted, results } = validateDay(items);
+
+        const col = document.createElement('div');
+        col.className = 'editor-col';
+        col.ondragover = e => { e.preventDefault(); col.classList.add('drag-over'); };
+        col.ondragleave = () => col.classList.remove('drag-over');
+        col.ondrop = e => {
+          e.preventDefault();
+          col.classList.remove('drag-over');
+          if (!draggedUid) return;
+          const target = state.find(x => x.uid === draggedUid);
+          if (target) {
+            target.day = d;
+            renderAll();
+            showToast(`Movido al ${DAY_INFO[d].title.split(' ')[0]}`);
+          }
+        };
+
+        col.innerHTML = `
+          <div class="editor-col-header">
+            <h3>${DAY_INFO[d].title}</h3>
+            <span class="badge badge-price">${sorted.length} paradas</span>
+          </div>
+        `;
+
+        sorted.forEach(it => {
+          const p = PLACES[it.placeId];
+          const res = results[it.uid];
+          if (res.status === 'err') totalErr++;
+          if (res.status === 'warn') totalWarn++;
+
+          const card = document.createElement('div');
+          card.className = `drag-card status-${res.status}`;
+          card.draggable = true;
+          card.ondragstart = () => { draggedUid = it.uid; card.classList.add('dragging'); };
+          card.ondragend = () => { draggedUid = null; card.classList.remove('dragging'); };
+
+          const msgsHtml = res.msgs.length
+            ? res.msgs.map(m => `<div class="msg-${m.level}">${m.level === 'err' ? '❌' : (m.level === 'warn' ? '⚠️' : '✓')} ${m.text}</div>`).join('')
+            : `<div class="msg-ok">✓ Horario de apertura y enlace correctos</div>`;
+
+          card.innerHTML = `
+            <div class="drag-card-top">
+              <div class="drag-card-title">⠿ ${p.name}</div>
+              <button class="btn" style="padding:0.2rem 0.5rem;font-size:0.75rem;" onclick="removeItem('${it.uid}')" title="Quitar del plan">✕ Quitar</button>
+            </div>
+            <div class="quick-nudge">
+              <button class="nudge-btn" onclick="nudgeTime('${it.uid}', -15)">⏪ -15 min</button>
+              <button class="nudge-btn" onclick="nudgeTime('${it.uid}', 15)">⏩ +15 min</button>
+            </div>
+            <div class="drag-controls">
+              <label>Día
+                <select onchange="updateItem('${it.uid}','day',this.value)">
+                  <option value="fri" ${it.day === 'fri' ? 'selected' : ''}>Viernes</option>
+                  <option value="sat" ${it.day === 'sat' ? 'selected' : ''}>Sábado</option>
+                  <option value="sun" ${it.day === 'sun' ? 'selected' : ''}>Domingo</option>
+                </select>
+              </label>
+              <label>Hora inicio
+                <input type="time" value="${it.start}" onchange="updateItem('${it.uid}','start',this.value)" />
+              </label>
+              <label>Duración (min)
+                <input type="number" min="15" max="240" step="5" value="${it.duration}" onchange="updateItem('${it.uid}','duration',this.value)" />
+              </label>
+            </div>
+            <div class="validation-msgs">${msgsHtml}</div>
+          `;
+          col.appendChild(card);
+        });
+
+        board.appendChild(col);
+      });
+
+      const banner = document.getElementById('viability-banner');
+      if (totalErr > 0) {
+        banner.className = 'viability-banner err';
+        banner.innerHTML = `<span>❌ Hay ${totalErr} conflictos de horario/apertura y ${totalWarn} avisos. Revisa los recuadros en rojo.</span>`;
+      } else if (totalWarn > 0) {
+        banner.className = 'viability-banner warn';
+        banner.innerHTML = `<span>⚠️ Plan viable, con ${totalWarn} avisos de margen ajustado o luz solar.</span>`;
+      } else {
+        banner.className = 'viability-banner ok';
+        banner.innerHTML = `<span>✅ ¡Plan 100% viable! Todos los horarios de apertura, pases de Atapuerca y traslados encajan perfectamente.</span>`;
+      }
+
+      const pool = document.getElementById('pool-chips');
+      pool.innerHTML = '';
+      Object.values(PLACES).forEach(p => {
+        const b = document.createElement('button');
+        b.className = 'btn';
+        b.textContent = `+ ${p.name}`;
+        b.onclick = () => {
+          addItem(p.id);
+          showToast(`Añadido "${p.name}" al Domingo`);
+        };
+        pool.appendChild(b);
+      });
+    }
+
+    function nudgeTime(uid, deltaMin) {
+      const it = state.find(x => x.uid === uid);
+      if (!it) return;
+      it.start = toHHMM(toMin(it.start) + deltaMin);
+      renderAll();
+    }
+
+    function updateItem(uid, field, val) {
+      const it = state.find(x => x.uid === uid);
+      if (!it) return;
+      it[field] = field === 'duration' ? Math.max(15, Number(val)) : val;
+      renderAll();
+    }
+
+    function removeItem(uid) {
+      state = state.filter(x => x.uid !== uid);
+      renderAll();
+      showToast('Parada quitada del itinerario');
+    }
+
+    function addItem(placeId) {
+      const p = PLACES[placeId];
+      state.push({
+        uid: 'u_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        placeId,
+        day: 'sun',
+        start: '12:00',
+        duration: p.defaultDuration
+      });
+      renderAll();
+    }
+
+    function loadPreset(key) {
+      state = structuredClone(PRESETS[key]);
+      renderAll();
+      showToast(`Cargado plan predefinido`);
+    }
+
+    function switchMainTab(tabName) {
+      document.querySelectorAll('.main-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `view-${tabName}`));
+    }
+
+    document.querySelectorAll('.main-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchMainTab(btn.dataset.tab));
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
