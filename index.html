@@ -1,0 +1,2680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía &amp; Itinerario Burgos · 11–13 Dic 2026</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --surface-alt: #ede8dd;
+      --border: #dfd8ca;
+      --text: #1c2026;
+      --text-muted: #5a6270;
+      --primary: #7c2231;
+      --primary-hover: #621925;
+      --primary-soft: #f9ebee;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --shadow-sm: 0 2px 8px rgba(28, 32, 38, 0.06);
+      --shadow-md: 0 10px 28px rgba(28, 32, 38, 0.12);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.25);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.modal-open { overflow: hidden; }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #24171c 0%, #521a24 52%, #7c2231 100%);
+      color: #fff;
+      padding: 1.25rem 1.5rem 1rem;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+    }
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 0.85rem;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 0.15rem 0 0;
+      font-size: 0.88rem;
+      opacity: 0.88;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 0.48rem 0.85rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+    .hdr-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .hdr-btn.accent {
+      background: #f59e0b;
+      color: #1c1917;
+      border-color: #fbbf24;
+      font-weight: 700;
+    }
+    .hdr-btn.accent:hover { background: #fbbf24; }
+    .active-plan-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 0.36rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .weather-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .weather-pill {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 0.22rem 0.72rem;
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    /* BARRA DE ACCESO RÁPIDO (PANTALLA ÚNICA) */
+    .nav-wrapper {
+      max-width: 1380px;
+      margin: 1.15rem auto 0;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .jump-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface);
+      padding: 0.32rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      gap: 0.3rem;
+    }
+    .jump-link {
+      text-decoration: none;
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .jump-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .quick-tip {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 1380px;
+      margin: 1.1rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    /* SUMMARY BAR */
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.15rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .summary-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+    }
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .stat-pill strong {
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    /* DAY SECTIONS WITH HORIZONTAL CARDS */
+    .days-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .day-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .day-block.drag-over {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124, 34, 49, 0.15);
+    }
+    .day-header {
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .day-title-group h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .day-title-group p {
+      margin: 0.1rem 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .day-count-badge {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    /* HORIZONTAL CARD FLOW */
+    .cards-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 0.85rem;
+      padding: 1.1rem 1.2rem;
+      min-height: 120px;
+    }
+    .empty-day {
+      width: 100%;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--text-muted);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+
+    .stop-card {
+      width: 245px;
+      flex: 0 0 auto;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .stop-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #c8bfb0;
+    }
+    .stop-card.dragging {
+      opacity: 0.45;
+      transform: scale(0.97);
+    }
+    .stop-card.drop-target {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124, 34, 49, 0.18);
+    }
+    .stop-card.is-done {
+      opacity: 0.52;
+      filter: grayscale(0.35);
+      background: var(--surface-alt);
+    }
+    .stop-card.is-done .card-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .card-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.55rem 0.7rem 0.25rem;
+      cursor: grab;
+    }
+    .card-top-bar:active { cursor: grabbing; }
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.28rem;
+      flex-wrap: wrap;
+    }
+    .card-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .order-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.14rem 0.46rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .zone-pill {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 0.13rem 0.42rem;
+      border-radius: 6px;
+    }
+    .price-pill {
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--warn);
+      background: var(--accent-soft);
+      padding: 0.13rem 0.42rem;
+      border-radius: 6px;
+    }
+    .done-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.12rem 0.4rem;
+      border-radius: 6px;
+      line-height: 1.1;
+      transition: all 0.12s ease;
+    }
+    .done-btn:hover {
+      border-color: var(--ok);
+      color: var(--ok);
+      background: var(--ok-bg);
+    }
+    .done-btn.checked {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: #86efac;
+    }
+    .soft-notice {
+      margin: 0 0.75rem 0.45rem;
+      padding: 0.28rem 0.5rem;
+      border-radius: 7px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .booking-alert {
+      margin-top: 0.45rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .pool-chip-group {
+      display: inline-flex;
+      align-items: stretch;
+    }
+    .pool-chip-group .btn:first-child {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    .pool-chip-info {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      border-left: none;
+      padding: 0.45rem 0.55rem;
+    }
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0.1rem 0.3rem;
+      border-radius: 6px;
+      line-height: 1;
+    }
+    .remove-btn:hover { background: var(--err-bg); color: var(--err); }
+
+    .card-clickable {
+      padding: 0.4rem 0.8rem 0.65rem;
+      cursor: pointer;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .card-clickable:hover .card-title {
+      color: var(--primary);
+    }
+    .card-icon-title {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+    .card-icon {
+      font-size: 1.3rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--text);
+      transition: color 0.15s ease;
+    }
+    .card-teaser {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-open-hint {
+      margin-top: auto;
+      padding-top: 0.25rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* OPTIONAL TIME ROW */
+    .card-time-row {
+      padding: 0.4rem 0.75rem;
+      border-top: 1px dashed var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+    }
+    .time-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .time-input-clean {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.15rem 0.35rem;
+      font-size: 0.78rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface-soft);
+      width: 92px;
+    }
+    .time-clear-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.78rem;
+      padding: 0.1rem 0.25rem;
+      border-radius: 4px;
+    }
+    .time-clear-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .time-status-dot {
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .time-status-dot.ok { color: var(--ok); }
+    .time-status-dot.warn { color: var(--warn); }
+    .time-status-dot.err { color: var(--err); }
+
+    /* CARD CONTROLS (MOVE LEFT/RIGHT + DAY) */
+    .card-controls {
+      padding: 0.45rem 0.65rem;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .move-arrows {
+      display: flex;
+      gap: 0.25rem;
+    }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 0.2rem 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .mini-btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .mini-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .day-pills {
+      display: flex;
+      gap: 0.2rem;
+    }
+    .day-pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 0.18rem 0.42rem;
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .day-pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* ADD PLACE PANEL */
+    .pool-section {
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .pool-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+    .pool-header h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .pool-target-day {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .pool-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+
+    /* ALL SITES DIRECTORY TAB */
+    .directory-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: var(--surface);
+    }
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+    .dir-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .dir-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+    .dir-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .dir-card h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+    .dir-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .dir-card-meta {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--surface-alt);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* MODAL DE DETALLE DEL SITIO */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      background: var(--surface);
+      width: 100%;
+      max-width: 880px;
+      max-height: 92vh;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalIn 0.18s ease-out;
+    }
+    .modal-dialog.compact {
+      max-width: 520px;
+    }
+    .plan-input {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface-soft);
+    }
+    .plan-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .plan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .plan-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+    }
+    .plan-row.is-active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .plan-row-info strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+    .plan-row-info span {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+    .plan-row-actions {
+      display: flex;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #24171c 0%, #621925 100%);
+      color: #fff;
+      padding: 1.15rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .modal-header-info h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .modal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.45rem;
+    }
+    .m-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.3); }
+
+    .modal-body {
+      padding: 1.35rem 1.5rem 1.6rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .practical-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.85rem;
+    }
+    .info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
+    .info-box-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+    .info-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .info-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .ext-link.maps {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+    .ext-link.maps:hover { background: #bae6fd; }
+    .ext-link.wiki {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .ext-link.wiki:hover { background: #e2dacb; }
+
+    .guide-section {
+      border-top: 1px solid var(--surface-alt);
+      padding-top: 0.95rem;
+    }
+    .guide-section h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .guide-section ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .guide-section li {
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.7rem;
+    }
+    .part-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+    }
+    .part-card strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .part-card span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: block;
+    }
+
+    .curiosity-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 0.9rem 1.05rem;
+    }
+    .curiosity-box h3 { color: #92400e; margin-top: 0; }
+
+    .compare-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.9rem 1.05rem;
+    }
+    .compare-box h3 { color: #1e293b; margin-top: 0; }
+
+    .modal-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+      padding: 0.8rem 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 1.4rem;
+      right: 1.4rem;
+      background: #1c2026;
+      color: #fff;
+      padding: 0.7rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 2000;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 640px) {
+      .stop-card { width: 100%; }
+      .modal-dialog { max-height: 95vh; border-radius: 16px; }
+      .modal-body { padding: 1rem 1.05rem; }
+    }
+
+    @media print {
+      header, .nav-wrapper, .summary-actions, .pool-section, .card-controls, .remove-btn, .modal-backdrop, #toast {
+        display: none !important;
+      }
+      body { background: #fff; }
+      .day-block { break-inside: avoid; box-shadow: none; border: 1px solid #bbb; }
+      .stop-card { width: 210px; break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>🏰 Viaje a Burgos &amp; Atapuerca</h1>
+          <p>11–13 de diciembre de 2026 · Tarjetas interactivas y guía de bolsillo</p>
+        </div>
+        <div class="header-actions">
+          <span class="active-plan-pill" id="active-plan-pill">📋 Plan original</span>
+          <button class="hdr-btn accent" onclick="openSavePlanModal()">💾 Guardar plan</button>
+          <button class="hdr-btn" onclick="openLoadPlansModal()">📂 Cargar plan</button>
+        </div>
+      </div>
+      <div class="weather-strip" id="weather-strip">
+        <span class="weather-pill">🌤️ Vie 11: 2–9 °C (niebla matinal)</span>
+        <span class="weather-pill">❄️ Sáb 12: 1–9 °C (frío seco en Atapuerca)</span>
+        <span class="weather-pill">☀️ Dom 13: 4–9 °C (estable)</span>
+        <span class="weather-pill">🌇 Anochece: 17:42 h</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrapper">
+    <nav class="jump-bar" aria-label="Acceso rápido por días">
+      <a class="jump-link" href="#day-fri">📅 Viernes 11</a>
+      <a class="jump-link" href="#day-sat">📅 Sábado 12</a>
+      <a class="jump-link" href="#day-sun">📅 Domingo 13</a>
+      <a class="jump-link" href="#add-section">➕ Añadir sitio</a>
+    </nav>
+    <div class="quick-tip">💡 Pincha en cualquier tarjeta para abrir su guía, mapa, historia y curiosidades</div>
+  </div>
+
+  <main>
+    <div class="summary-bar">
+      <div class="summary-stats" id="summary-stats"></div>
+      <div class="summary-actions">
+        <button class="btn" onclick="resetDefaultPlan()">🔄 Restaurar plan original</button>
+        <button class="btn" onclick="clearAllHours()">🕒 Quitar todas las horas</button>
+      </div>
+    </div>
+
+    <div class="days-stack" id="days-stack"></div>
+
+    <div class="pool-section" id="add-section">
+      <div class="pool-header">
+        <h3>➕ Sitios disponibles para añadir</h3>
+        <div class="pool-target-day">
+          <span>Añadir a:</span>
+          <button class="day-pill-btn active" id="add-target-fri" onclick="setAddTarget('fri')">Viernes</button>
+          <button class="day-pill-btn" id="add-target-sat" onclick="setAddTarget('sat')">Sábado</button>
+          <button class="day-pill-btn" id="add-target-sun" onclick="setAddTarget('sun')">Domingo</button>
+        </div>
+      </div>
+      <div class="pool-chips" id="pool-chips"></div>
+    </div>
+  </main>
+
+  <!-- MODAL DE DETALLE DEL SITIO -->
+  <div class="modal-backdrop" id="detail-modal" onclick="onBackdropClick(event)">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <h2 id="modal-title"></h2>
+          <div class="modal-badges" id="modal-badges"></div>
+        </div>
+        <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- MODAL GUARDAR PLAN COMPARTIDO -->
+  <div class="modal-backdrop" id="save-plan-modal" onclick="onBackdropClick(event)">
+    <div class="modal-dialog compact" role="dialog" aria-modal="true" aria-labelledby="save-modal-title">
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <h2 id="save-modal-title">💾 Guardar plan para todos</h2>
+        </div>
+        <button class="modal-close" onclick="closeAllModals()" aria-label="Cerrar">✕</button>
+      </div>
+      <form onsubmit="submitSavePlan(event)">
+        <div class="modal-body">
+          <p style="margin:0;font-size:0.9rem;color:var(--text-muted);">
+            Ponle un nombre a tu configuración. Se guardará en la nube para que cualquiera que abra este enlace pueda cargarla.
+          </p>
+          <div>
+            <label for="save-plan-name" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.35rem;">Nombre del plan:</label>
+            <input id="save-plan-name" class="plan-input" type="text" maxlength="60" required placeholder="Ej: Plan Miguel, Plan Jorge..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="closeAllModals()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="save-plan-submit">☁️ Guardar en la nube</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CARGAR PLANES COMPARTIDOS -->
+  <div class="modal-backdrop" id="load-plans-modal" onclick="onBackdropClick(event)">
+    <div class="modal-dialog compact" role="dialog" aria-modal="true" aria-labelledby="load-modal-title">
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <h2 id="load-modal-title">📂 Planes guardados</h2>
+        </div>
+        <button class="modal-close" onclick="closeAllModals()" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="load-plans-body"></div>
+      <div class="modal-footer">
+        <span style="font-size:0.78rem;color:var(--text-muted);">El plan que cargues será tu plan por defecto en este dispositivo.</span>
+        <button class="btn btn-primary" onclick="closeAllModals()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const PLACES = {
+      catedral: {
+        id: 'catedral',
+        icon: '⛪',
+        name: 'Catedral de Burgos (+ Santa Águeda)',
+        zone: 'Centro',
+        zoneKey: 'centro',
+        price: 11,
+        priceText: '11 € (audioguía incl.)',
+        hoursText: 'Invierno: 09:30–18:00 (permanencia hasta 19:00)',
+        teaser: 'Gótico francés y flamígero alemán; tumbas del Cid, Escalera Dorada y Capilla del Condestable.',
+        address: 'Plaza de Santa María, s/n · Centro histórico',
+        howToGet: 'En pleno casco antiguo, a los pies del cerro del Castillo. Se llega caminando desde el Paseo del Espolón atravesando el Arco de Santa María (2 min).',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Catedral+de+Santa+Maria+de+Burgos',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Catedral_de_Burgos',
+        context: [
+          '<strong>Arranque real y episcopal (1221):</strong> El 20 de julio de 1221, Fernando III el Santo y el obispo don Mauricio —viajero culto formado en Europa— colocan la primera piedra sobre la vieja catedral románica de Alfonso VI para dotar a la <em>Caput Castellae</em> de un templo a la altura de las grandes catedrales francesas.',
+          '<strong>Siglo XIII (Gótico clásico francés):</strong> En pocas décadas se levanta el cuerpo principal y sus portadas escultóricas más puras —el <strong>Sarmental</strong> y la <strong>Coronería</strong>—; el templo se consagra en 1260, aunque las ampliaciones continúan durante tres siglos.',
+          '<strong>Siglo XV (La dinastía Colonia y la lana):</strong> Impulsado por la riqueza del comercio de la lana merina hacia Flandes, el obispo Alonso de Cartagena trae al maestro alemán <strong>Juan de Colonia</strong>, autor de las icónicas <strong>agujas caladas</strong> (1442–1458) y del primer cimborrio. Su hijo <strong>Simón</strong> (Capilla del Condestable, 1482) y su nieto <strong>Francisco</strong> prolongan el estilo gótico flamígero.',
+          '<strong>Siglo XVI (Estallido renacentista):</strong> <strong>Diego de Siloé</strong> firma la <strong>Escalera Dorada</strong> (1519) para salvar el gran desnivel de la ladera, y tras el desplome del primer cimborrio en 1539, <strong>Juan de Vallejo</strong> levanta el espectacular <strong>cimborrio plateresco</strong> actual (terminado en 1568).',
+          '<strong>Iglesia de Santa Águeda (Santa Gadea):</strong> A dos minutos de la Catedral, este templo gótico ocupa el solar donde, según el romancero y las crónicas medievales (c. 1072), <strong>El Cid</strong> obligó al rey <strong>Alfonso VI</strong> a jurar tres veces que no había participado en el asesinato de su hermano Sancho II en Zamora.',
+          '<strong>Por qué importa hoy:</strong> Fue la primera catedral española declarada <strong>Patrimonio de la Humanidad de forma individual</strong> (1984) y condensa en un solo edificio tres siglos de transición entre el gótico europeo y el Renacimiento hispano.'
+        ],
+        parts: [
+          {
+            title: 'Fachada y Puerta de Santa María (fachada oeste)',
+            desc: 'La gran fachada principal frente a la plaza: agujas caladas de Juan de Colonia (s. XV), rosetón gótico y Galería de los Reyes de Castilla.'
+          },
+          {
+            title: 'Puerta del Sarmental (fachada sur, s. XIII)',
+            desc: 'La joya del gótico clásico francés en Burgos. En el tímpano aparece Cristo Pantocrátor rodeado de los cuatro evangelistas escribiendo en sus pupitres.'
+          },
+          {
+            title: 'Puerta de la Coronería y de la Pellejería',
+            desc: 'La Coronería (norte, alta) muestra el Juicio Final y comunicaba con la calle superior; la de la Pellejería (este, 1516) es ya plateresca, obra de Francisco de Colonia.'
+          },
+          {
+            title: 'Capilla del Condestable (1482)',
+            desc: 'Obra cumbre de Simón de Colonia para los Velasco (los mismos de la Casa del Cordón). Es casi una catedral dentro de la catedral; mira arriba a su bóveda estrellada calada.'
+          },
+          {
+            title: 'Escalera Dorada (1519)',
+            desc: 'Diseñada por Diego de Siloé para salvar el desnivel entre la Puerta de la Coronería y el crucero. Elegancia renacentista pura con barandilla dorada de hierro.'
+          },
+          {
+            title: 'Cimborrio (1568) y Tumbas del Cid',
+            desc: 'Linterna octogonal plateresca de Juan de Vallejo (reconstruida tras hundirse la original en 1539). Justo debajo reposan Rodrigo Díaz de Vivar y doña Jimena desde 1921.'
+          },
+          {
+            title: 'El Papamoscas y el Cofre del Cid',
+            desc: 'Autómata sobre el triforio que abre la boca al dar las horas en punto (el Martinillo da los cuartos). En el recorrido busca también el famoso Cofre de arena del Cid.'
+          },
+          {
+            title: 'Al lado: Iglesia de Santa Águeda (Santa Gadea)',
+            desc: 'A 1 minuto saliendo por la plaza. Escenario de la legendaria Jura de Santa Gadea (~1072), donde El Cid hizo jurar a Alfonso VI sobre un cerrojo de hierro (hay réplica en la puerta).'
+          }
+        ],
+        curiosities: [
+          '<strong>84 metros en piedra de Hontoria:</strong> Las agujas caladas de la fachada principal alcanzan unos 84 metros de altura, labradas en la blanca caliza de Hontoria de la Cantera, blanda al extraerse y muy resistente al aire libre.',
+          '<strong>La escalera que inspiró a París:</strong> La <strong>Escalera Dorada</strong> (1519) de Diego de Siloé sirvió de referencia siglos después a Charles Garnier para diseñar la célebre gran escalera de la Ópera de París.',
+          '<strong>El Papamoscas y el Martinillo:</strong> A cada hora en punto, el autómata del <strong>Papamoscas</strong> abre la boca y mueve el brazo para tocar la campana —de ahí su apodo caricaturesco de "quedarse cazando moscas"—, mientras su vecino el <strong>Martinillo</strong> marca los cuartos.',
+          '<strong>Tumbas y Cofre del Cid:</strong> Los restos del Cid y doña Jimena reposaron siglos en San Pedro de Cardeña antes de llegar bajo el cimborrio en <strong>1921</strong>. En el recorrido también se exhibe el <strong>Cofre del Cid</strong>, el arca que según el <em>Cantar</em> llenó de arena para engañar a los prestamistas Raquel y Vidas.',
+          '<strong>La onda expansiva de 1813:</strong> Al volar los franceses el Castillo de Burgos el 13 de junio de 1813, la detonación reventó casi todas las vidrieras góticas originales de la Catedral; casi todas las que ves hoy son de los siglos XIX y XX.',
+          '<strong>El cerrojo de Santa Gadea:</strong> En la entrada de Santa Águeda verás una placa conmemorativa y una réplica del <strong>cerrojo de hierro</strong> sobre el que, según la tradición, juró Alfonso VI, sellando el rencor real que acabaría provocando el destierro del Cid.'
+        ],
+        comparisons: [
+          '<strong>Escalera Dorada vs. Ópera de París:</strong> Charles Garnier se inspiró directamente en la Escalera Dorada de Diego de Siloé para diseñar la monumental escalinata del Palais Garnier en París.',
+          '<strong>Catedral de Burgos vs. León y Toledo:</strong> Mientras León destaca por sus vidrieras y Toledo por su inmensa planta española, Burgos es la síntesis perfecta entre el <em>gótico clásico francés</em> (Reims/Bourges) y el <em>flamígero alemán</em> (agujas de Colonia).'
+        ],
+        validate(day, startMin, endMin) {
+          if (startMin < 9 * 60 + 30 || startMin >= 18 * 60 || endMin > 19 * 60) {
+            return [{ level: 'err', text: 'Taquilla 09:30–18:00 (cierre 19:00).' }];
+          }
+          if (endMin > 18 * 60) {
+            return [{ level: 'warn', text: 'Entra antes de las 18:00 (cierre taquilla).' }];
+          }
+          return [];
+        }
+      },
+
+      cordon: {
+        id: 'cordon',
+        icon: '🪢',
+        name: 'Casa del Cordón',
+        zone: 'Centro',
+        zoneKey: 'centro',
+        price: 0,
+        priceText: 'Gratis',
+        hoursText: 'Patio interior: L–V 11:30–14:00 (fines de semana suele cerrar)',
+        teaser: 'Palacio gótico civil donde los Reyes Católicos recibieron a Colón y murió Felipe el Hermoso.',
+        address: 'Plaza de la Libertad, s/n · Centro',
+        howToGet: 'A 4 minutos a pie de la Catedral o 2 minutos desde la Plaza Mayor hacia el este (junto al Mercado Norte).',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Casa+del+Cordon+Burgos',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Casa_del_Cord%C3%B3n_(Burgos)',
+        context: [
+          '<strong>El palacio del hombre más poderoso tras el rey:</strong> Construido a finales del siglo XV (c. 1476–1497) por encargo de <strong>Pedro Fernández de Velasco</strong>, Condestable de Castilla (máxima autoridad militar del reino), y su esposa <strong>Mencía de Mendoza</strong>.',
+          '<strong>Arquitectura civil de vanguardia:</strong> Trazado por <strong>Juan de Colonia</strong> y continuado por su hijo <strong>Simón de Colonia</strong>, supuso el salto de la torre-fortaleza medieval al gran palacio urbano abierto a la ciudad, con amplios ventanales y un luminoso patio noble.',
+          '<strong>Poder y devoción en la fachada:</strong> El enorme <strong>cordón franciscano</strong> tallado en piedra refleja la devoción de doña Mencía a San Francisco de Asís, entrelazado con los escudos de los Velasco (el sol) y los Mendoza y el monograma <em>IHS</em>.',
+          '<strong>Escenario clave de la Monarquía Hispánica:</strong> Residencia habitual de los <strong>Reyes Católicos</strong> en Burgos, entre sus muros se promulgaron las <strong>Leyes de Burgos de 1512</strong> (primer cuerpo legal para regular el trato a los indígenas en América) y en <strong>1515</strong> se formalizó la incorporación del Reino de Navarra a la Corona de Castilla.',
+          '<strong>Por qué importa hoy:</strong> Aunque su interior fue reformado en el siglo XX como sede financiera y centro cultural, su fachada sigue siendo el emblema más nítido del poderío señorial de la Castilla de 1500.'
+        ],
+        parts: [
+          {
+            title: 'La portada y el cordón franciscano',
+            desc: 'Un gigantesco cordón de San Francisco tallado en piedra enmarca la puerta principal: combina la devoción religiosa de doña Mencía con el sol y los escudos de los Velasco.'
+          },
+          {
+            title: 'Patio interior porticado',
+            desc: 'Patio señorial gótico de dos alturas (hoy sede cultural/bancaria) con arcos escarzanos y escudos nobiliarios.'
+          }
+        ],
+        curiosities: [
+          '<strong>Colón sentado ante los Reyes (abril de 1497):</strong> Al volver de su <strong>segundo viaje a América</strong>, Cristóbal Colón fue recibido aquí con indígenas, aves exóticas y oro. Las crónicas subrayan que Isabel y Fernando le ofrecieron sentarse ante ellos, un privilegio protocolario rarísimo.',
+          '<strong>La partida de pelota fatal (25 de septiembre de 1506):</strong> Alojado aquí con <strong>Juana I de Castilla</strong>, <strong>Felipe el Hermoso</strong> jugó un intenso partido de juego de palma, bebió abundante agua muy fría acalorado y murió con solo <strong>28 años</strong> tras fiebres fulminantes (probablemente tifus o neumonía, aunque corrió el rumor de envenenamiento).',
+          '<strong>Inicio del cortejo fúnebre de Juana la Loca:</strong> Desde esta misma portada partió la célebre comitiva nocturna con la que doña Juana recorrió Castilla acompañando el féretro de su marido rumbo a Granada.',
+          '<strong>Patio visitable gratis:</strong> El patio interior —de doble galería con arcos carpaneles y medallones heráldicos, hoy cubierto con vidriera— puede visitarse de forma gratuita junto a sus salas de exposiciones.'
+        ],
+        comparisons: [
+          '<strong>Casa del Cordón vs. Palacio del Infantado (Guadalajara):</strong> Ambos representan el esplendor de la alta nobleza castellana (los Mendoza y los Velasco) a finales del s. XV, mezclando ostentación heráldica con gótico flamígero.'
+        ],
+        dayWarning(day) {
+          if (day !== 'fri') return 'El patio interior solo abre L–V por la mañana.';
+          return null;
+        },
+        validate(day, startMin, endMin) {
+          if (day !== 'fri') return [{ level: 'err', text: 'El patio abre L–V mañanas (viernes).' }];
+          if (startMin < 9 * 60 || endMin > 14 * 60) return [{ level: 'warn', text: 'Patio abierto hasta las 14:00.' }];
+          return [];
+        }
+      },
+
+      plaza_espolon: {
+        id: 'plaza_espolon',
+        icon: '🌳',
+        name: 'Plaza Mayor y Paseo del Espolón',
+        zone: 'Centro',
+        zoneKey: 'centro',
+        price: 0,
+        priceText: 'Gratis',
+        hoursText: 'Espacio público abierto 24 h',
+        teaser: 'El salón urbano de Burgos: plaza poligonal, Consulado del Mar y bóveda de plátanos junto al río.',
+        address: 'Plaza Mayor / Paseo del Espolón · Centro',
+        howToGet: 'Corazón peatonal de Burgos. La Plaza Mayor conecta directamente con el Paseo del Espolón y la Catedral en menos de 2 minutos.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Paseo+del+Espolon+Burgos',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Paseo_del_Espol%C3%B3n',
+        context: [
+          '<strong>Del Mercado Menor a Plaza Mayor ilustrada:</strong> La plaza ocupa el solar del antiguo <strong>Mercado Menor</strong>, situado junto a la muralla medieval. En la segunda mitad del siglo XVIII, el urbanismo ilustrado la ordenó como gran salón cívico de la ciudad.',
+          '<strong>El Ayuntamiento neoclásico (1791):</strong> Proyectado por <strong>Fernando González de Lara</strong> bajo supervisión de la Real Academia de San Fernando, preside la plaza y actúa con sus soportales como paso monumental hacia el río y el Espolón.',
+          '<strong>Paseo del Espolón (finales del s. XVIII):</strong> Trazado bajo el reinado de Carlos III en paralelo al Arlanzón, se consolidó como el gran escaparate burgués y social de Burgos entre el Arco de Santa María y el Teatro Principal.',
+          '<strong>El Consulado del Mar (1795–1796):</strong> En pleno Espolón se alza la sede neoclásica del <strong>Consulado del Mar</strong>, institución fundada en <strong>1494</strong> por los Reyes Católicos: desde esta ciudad sin mar se controlaban el comercio lanero con Flandes, las flotas cantábricas y los seguros marítimos.',
+          '<strong>Por qué importa hoy:</strong> Conforman el eje peatonal más vivo de Burgos, donde el colorido caserío porticado de la Plaza Mayor enlaza con la sombra arquitectónica y el aire señorial del Espolón.'
+        ],
+        parts: [
+          {
+            title: 'Planta irregular de la Plaza Mayor',
+            desc: 'Fíjate en que no es un cuadrado perfecto sino casi poligonal, rodeada de soportales pintados en tonos cálidos.'
+          },
+          {
+            title: 'Bóveda de plátanos de sombra',
+            desc: 'Los árboles del Espolón están podados y entrelazados formando un túnel vegetal único.'
+          },
+          {
+            title: 'Edificio del Consulado del Mar y los "Cuatro Reyes"',
+            desc: 'Edificio neoclásico frente al río y cuatro estatuas de reyes castellanos que flanquean el paseo.'
+          }
+        ],
+        curiosities: [
+          '<strong>Una Plaza Mayor sin simetría:</strong> A diferencia de las plazas rectangulares de Madrid o Salamanca, la de Burgos tiene una <strong>planta poligonal irregular</strong>, adaptada al trazado de la antigua muralla y a las calles medievales que desembocaban en el mercado.',
+          '<strong>Los "Cuatro Reyes" reciclados de Madrid:</strong> Las estatuas de los cuatro monarcas vinculados a Burgos que decoran el Espolón fueron un <strong>regalo de Carlos III en 1784</strong>, aprovechando esculturas sobrantes pensadas originalmente para el Palacio Real de Madrid.',
+          '<strong>Bóveda viva de plátanos:</strong> Los <strong>plátanos de sombra</strong> del Espolón se podan y guían entrelazando sus ramas para formar una galería vegetal continua, fresca en verano y escultural en invierno.',
+          '<strong>Carlos III en el centro (1784):</strong> La estatua de bronce de Carlos III que preside la Plaza Mayor simboliza el impulso de las reformas ilustradas que modernizaron el urbanismo burgalés en el siglo XVIII.'
+        ],
+        comparisons: [
+          '<strong>Plaza Mayor de Burgos vs. Salamanca o Madrid:</strong> A diferencia de la simetría geométrica de Salamanca o Madrid, la de Burgos es irregular y abierta, adaptada al trazado medieval.'
+        ],
+        validate() { return []; }
+      },
+
+      arco_puentes: {
+        id: 'arco_puentes',
+        icon: '🏰',
+        name: 'Arco de Santa María y Puentes',
+        zone: 'Centro',
+        zoneKey: 'centro',
+        price: 0,
+        priceText: 'Gratis',
+        hoursText: 'Interior Arco: 11:00–14:00 y 17:00–21:00 aprox. · Puentes: 24 h',
+        teaser: 'Arco triunfal renacentista para Carlos V y la Vía Cidiana sobre el Puente de San Pablo.',
+        address: 'Plaza del Rey San Fernando / Puente de San Pablo',
+        howToGet: 'Al final del Paseo del Espolón, justo frente a la fachada principal de la Catedral. El Puente de San Pablo queda a 3 min siguiendo el río hacia el este.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Arco+de+Santa+Maria+Burgos',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Arco_de_Santa_Mar%C3%ADa',
+        context: [
+          '<strong>De puerta medieval a arco triunfal (1536–1553):</strong> Nacido en el siglo XIV como una de las doce puertas de la muralla, el concejo burgalés lo revistió como un gran <strong>arco triunfal renacentista</strong> con aire de castillo-retablo para homenajear y congraciarse con <strong>Carlos V</strong> tras la revuelta de los Comuneros.',
+          '<strong>Los artífices de la fachada:</strong> Labrada en piedra caliza de Hontoria, fue diseñada por <strong>Juan de Vallejo</strong> y <strong>Francisco de Colonia</strong> (con esculturas de <strong>Ochoa de Arteaga</strong>), fundiendo lenguaje plateresco con torreones almenados de sabor castellano.',
+          '<strong>La historia de Castilla en seis hornacinas:</strong> Abajo figuran los orígenes y la justicia —<strong>Nuño Rasura</strong>, <strong>Diego Rodríguez Porcelos</strong> (fundador de Burgos) y <strong>Laín Calvo</strong>—; arriba, la épica y el poder imperial —<strong>El Cid</strong>, <strong>Carlos V</strong> en el centro y <strong>Fernán González</strong>—, coronados por el Ángel Custodio y <strong>Santa María la Mayor</strong>.',
+          '<strong>Puente de Santa María:</strong> Acceso histórico directo al arco desde el sur; su fábrica actual responde a la reconstrucción del <strong>siglo XVIII</strong> tras varias riadas devastadoras del río Arlanzón.',
+          '<strong>Puente de San Pablo y Vía Cidiana (1955):</strong> Reconstruido en 1955 como pasarela monumental hacia el centro moderno y el actual MEH, alberga las <strong>ocho esculturas</strong> de la <strong>Vía Cidiana</strong> (Joaquín Lucarini) que conducen hasta la gran estatua ecuestre del Cid (Juan Cristóbal, 1955).',
+          '<strong>Por qué importa hoy:</strong> Constituye la gran puerta escénica de Burgos, conectando en apenas unos metros el río Arlanzón, la épica cidiana, el orgullo imperial del XVI y la vista directa de la Catedral.'
+        ],
+        parts: [
+          {
+            title: 'Los 6 personajes de la fachada del Arco',
+            desc: 'Fila inferior (orígenes): Nuño Rasura, Diego Porcelos (fundador en 884) y Laín Calvo. Fila superior (épica y poder): El Cid, Carlos V en el centro y Fernán González. Arriba: Santa María la Mayor.'
+          },
+          {
+            title: 'Interior del Arco (entrada gratuita)',
+            desc: 'Puedes subir a ver la Sala de Poridad (antiguo concejo), un mural de Vela Zanetti y un curioso Museo de Farmacia.'
+          },
+          {
+            title: 'Puente de San Pablo y Vía Cidiana',
+            desc: 'Ocho esculturas de piedra de Joaquín Lucarini dedicadas a personajes del Cantar de mío Cid (doña Jimena, Álvar Fáñez, etc.) que escoltan hasta la estatua ecuestre del Cid.'
+          }
+        ],
+        curiosities: [
+          '<strong>La "Sala de Poridad" por dentro:</strong> El acceso al interior del arco es gratuito y permite ver la <strong>Sala de Poridad</strong> (de <em>puridad</em> o secreto), donde se reunía el concejo burgalés a puerta cerrada hasta 1780 bajo un artesonado mudéjar.',
+          '<strong>Mural de Vela Zanetti y Museo de Farmacia:</strong> En el interior conviven un potente mural de <strong>José Vela Zanetti</strong> dedicado a Fernán González y un curioso <strong>Museo de Farmacia</strong> con botes cerámicos y utensilios de botica de los siglos XVI al XIX.',
+          '<strong>El juego visual de la fachada:</strong> El eje vertical central une al <strong>fundador de Burgos</strong> (Porcelos, abajo) con el <strong>Emperador</strong> (Carlos V, arriba), escoltados por los dos jueces legendarios de Castilla abajo y los dos grandes héroes castellanos arriba.',
+          '<strong>Los ocho escoltas del Puente de San Pablo:</strong> Representan a figuras clave del <em>Cantar de mío Cid</em>: <strong>doña Jimena</strong>, <strong>Álvar Fáñez Minaya</strong>, <strong>Martín Antolínez</strong>, <strong>Pedro Bermúdez</strong>, <strong>Diego Rodríguez</strong> (su hijo), <strong>San Sisebuto</strong>, <strong>Jerónimo de Perigord</strong> y <strong>Ben Galbón</strong> (su fiel aliado musulmán).',
+          '<strong>Hacia dónde apunta la Tizona:</strong> En la estatua ecuestre de la Plaza del Mío Cid, el Campeador cabalga con la capa al viento señalando con su espada hacia el sureste: la dirección de su <strong>destierro</strong> rumbo a Valencia.'
+        ],
+        comparisons: [
+          '<strong>Arco de Santa María vs. Puerta de Alcalá:</strong> Mientras la Puerta de Alcalá es neoclásica del s. XVIII, el Arco de Santa María es un híbrido único entre torreón medieval y retablo renacentista del s. XVI.'
+        ],
+        validate(day, startMin, endMin) {
+          const inM = startMin >= 11 * 60 && endMin <= 14 * 60;
+          const inA = startMin >= 17 * 60 && endMin <= 21 * 60;
+          if (!inM && !inA) return [{ level: 'warn', text: 'Interior suele abrir 11–14 y 17–21.' }];
+          return [];
+        }
+      },
+
+      comida: {
+        id: 'comida',
+        icon: '🍷',
+        name: 'Comida / Tapeo Burgalés',
+        zone: 'Centro',
+        zoneKey: 'centro',
+        price: 0,
+        priceText: 'Según consumo',
+        hoursText: 'Recomendado 13:00–15:30 (cenas 20:30–23:00)',
+        teaser: 'Morcilla de Burgos, cojonudos/cojonudas, champiñones, queso fresco y lechazo con Ribera o Arlanza.',
+        address: 'C/ San Lorenzo, C/ Sombrerería, Plaza de la Flora',
+        howToGet: 'Todas las calles de tapeo están a 2–4 minutos a pie detrás de la Catedral y la Plaza Mayor.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Calle+San+Lorenzo+Burgos',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Gastronom%C3%ADa_de_la_provincia_de_Burgos',
+        context: [
+          '<strong>Cocina de meseta, trashumancia y frío:</strong> La mesa burgalesa refleja su pasado ganadero (la Mesta y la lana merina) y un invierno riguroso: platos reconfortantes, cocciones lentas y producto local sin artificios.',
+          '<strong>El epicentro histórico del tapeo:</strong> Las calles <strong>San Lorenzo</strong>, <strong>Sombrerería</strong>, <strong>La Paloma</strong> y <strong>Avellanos</strong> (entre la Catedral y la Plaza Mayor) concentran el corazón del tapeo local, mezclando tabernas clásicas con barras de cocina en miniatura.',
+          '<strong>El triángulo sagrado burgalés:</strong> Tres emblemas definen la despensa provincial: la <strong>morcilla de Burgos</strong> (IGP, única por llevar arroz y cebolla horcal), el <strong>lechazo asado</strong> en horno de leña (solo cordero de leche, agua y sal) y el <strong>queso fresco de Burgos</strong>.',
+          '<strong>Vinos con sello propio:</strong> La provincia abarca gran parte de la <strong>D.O. Ribera del Duero</strong> (tintos estructurados de tempranillo) y la cercana <strong>D.O. Arlanza</strong>, compañeros naturales tanto de una ronda de pinchos como de un asado.'
+        ],
+        parts: [
+          {
+            title: 'Zonas clave',
+            desc: 'Calle San Lorenzo (clásica y animada), Calle Sombrerería, Plaza de la Flora (Huerto del Rey) y Llana de Afuera/Adentro.'
+          },
+          {
+            title: 'Qué pedir sí o sí',
+            desc: 'Morcilla de Burgos, "cojonudo" (pan, morcilla, pimiento y huevo de codorniz) y "cojonuda" (con chorizo), champiñones a la plancha, queso fresco y vino Ribera del Duero o Arlanza.'
+          }
+        ],
+        curiosities: [
+          '<strong>La regla clásica de la morcilla:</strong> Dice el dicho burgalés que la buena morcilla debe ser <strong>«sosa, sabrosa y picante»</strong>: comedida de sal para que manden la cebolla horcal y las especias, muy sabrosa y con un toque picante de pimienta.',
+          '<strong>Claves para pedir en barra como un local:</strong> Más allá de la morcilla frita, pide un <strong>cojonudo</strong> (tosta con chorizo picante, huevo de codorniz y pimiento) o una <strong>cojonuda</strong> (con morcilla de Burgos), <strong>champiñones a la plancha</strong>, <strong>bravas</strong> locales o <strong>tigres</strong> (mejillones rellenos con bechamel picante).',
+          '<strong>Olla podrida (que viene de "poderosa"):</strong> El gran guiso tradicional de alubias rojas de Ibeas con todo el compango del cerdo debe su nombre a <em>olla poderida</em> ("olla de pudientes"), deformado con los siglos en "podrida".',
+          '<strong>El remate dulce:</strong> Para cerrar, busca el <strong>postre del abuelo</strong> (queso fresco de Burgos con miel y nueces) o dulces clásicos de pastelería burgalesa como las <strong>yemas</strong> y los <strong>chevalieres</strong> (hojaldre relleno de crema y yema tostada).'
+        ],
+        comparisons: [
+          '<strong>Tapeo de Burgos vs. Logroño (La Laurel):</strong> Muy similar en formato de calle estrecha con barras especializadas en una o dos tapas estrella cada una.'
+        ],
+        validate(day, startMin) {
+          if (startMin < 12 * 60 + 45 || startMin > 15 * 60 + 30) {
+            return [{ level: 'warn', text: 'Horario poco habitual para comer (13:00–15:30).' }];
+          }
+          return [];
+        }
+      },
+
+      san_nicolas: {
+        id: 'san_nicolas',
+        icon: '🗿',
+        name: 'Iglesia de San Nicolás de Bari',
+        zone: 'Centro',
+        zoneKey: 'centro',
+        price: 4,
+        priceText: '4 € (3 € red.)',
+        hoursText: 'Abierta hasta las 19:00',
+        teaser: 'Sobria por fuera, guarda un colosal retablo mayor de piedra caliza de 15,5 m con más de 460 figuras.',
+        address: 'Calle Fernán González, 28 · Junto a la Catedral',
+        howToGet: 'Literalmente a 2 minutos caminando subiendo unos pasos desde la fachada oeste de la Catedral (Camino de Santiago).',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Iglesia+de+San+Nicolas+de+Bari+Burgos',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Iglesia_de_San_Nicol%C3%A1s_de_Bari_(Burgos)',
+        context: [
+          '<strong>Iglesia en pleno Camino de Santiago:</strong> Levantada en <strong>1408</strong> sobre un templo románico anterior en la calle Fernán González —trazado histórico del Camino Francés—, atendía a peregrinos y vecinos de la parroquia más acomodada de la ciudad alta.',
+          '<strong>Exterior sobrio, interior deslumbrante:</strong> De tres naves góticas y aspecto exterior contenido por la pendiente del Cerro de San Miguel, esconde tras su puerta una de las mayores joyas escultóricas de toda España.',
+          '<strong>El poder del mecenazgo mercantil:</strong> A comienzos del siglo XVI, el acaudalado mercader de lanas y regidor <strong>Gonzalo López de Polanco</strong> sufragó la capilla mayor y el retablo como panteón familiar, reflejo de la fortuna burgalesa vinculada al Consulado del Mar.',
+          '<strong>Obra maestra de Francisco de Colonia (c. 1503–1505):</strong> Diseñado por <strong>Simón de Colonia</strong> y tallado por su hijo <strong>Francisco de Colonia</strong>, el retablo mayor marca la cumbre del tránsito entre el gótico flamígero y el primer Renacimiento en Castilla.',
+          '<strong>Por qué importa hoy:</strong> Es la gran joya "escondida" a un paso de la Catedral: pocos visitantes imaginan que una parroquia de aspecto modesto alberga un retablo en piedra único en Europa.'
+        ],
+        parts: [
+          {
+            title: 'Retablo Mayor en piedra caliza de Hontoria',
+            desc: '15,5 metros de altura por 9 de ancho tallados directamente en piedra blanca. Escenas de la vida de San Nicolás, Cristo y la Virgen con detalle de orfebrería.'
+          },
+          {
+            title: 'Sepulcros de los Polanco',
+            desc: 'A los lados del altar descansan los mecenas que pagaron la obra.'
+          }
+        ],
+        curiosities: [
+          '<strong>15,5 metros tallados en piedra, no en madera:</strong> El retablo mayor mide <strong>15,5 metros de altura por 7 de anchura</strong> y está labrado íntegramente en <strong>piedra caliza de Hontoria</strong>, trabajada con la finura de una pieza de orfebrería.',
+          '<strong>Más de 460 figuras en escena:</strong> El conjunto reúne <strong>más de 460 personajes</strong> que relatan la vida y milagros de San Nicolás de Bari, la Pasión de Cristo y la Coronación de la Virgen, rematados por una espectacular rueda de ángeles.',
+          '<strong>Los sepulcros de los mecenas:</strong> A ambos lados del altar reposan las tumbas góticas de <strong>Gonzalo López de Polanco</strong> y su familia, integradas en el mismo marco arquitectónico que costearon.',
+          '<strong>El origen real de Santa Claus:</strong> San Nicolás de Bari (obispo de Mira en el s. IV) es el santo histórico que inspiró a Papá Noel; en los relieves puedes buscar episodios célebres como el de las tres doncellas a las que regaló dotes de oro en secreto.'
+        ],
+        comparisons: [
+          '<strong>San Nicolás vs. retablos castellanos:</strong> En España casi todos los grandes retablos gótico-renacentistas (Toledo, Sevilla, Cartuja de Miraflores) son de <em>madera policromada</em>; el de San Nicolás es uno de los poquísimos gigantes tallados íntegramente en <strong>piedra</strong>.'
+        ],
+        validate(day, startMin, endMin) {
+          if (endMin > 19 * 60 || startMin < 10 * 60) return [{ level: 'err', text: 'Cierra a las 19:00.' }];
+          return [];
+        }
+      },
+
+      atapuerca: {
+        id: 'atapuerca',
+        icon: '🦴',
+        name: 'Yacimientos de Atapuerca',
+        zone: 'Atapuerca',
+        zoneKey: 'atapuerca',
+        price: 8,
+        priceText: '8 € (7 € red.)',
+        hoursText: 'Sáb/Dom pases: 10:00, 11:00, 12:00 y 13:00 · Vie: solo 11:00 (1,5 h)',
+        bookingNote: '⚠️ Reserva previa obligatoria en el 947 42 10 00 o en la web oficial de Atapuerca.',
+        teaser: 'La Trinchera del Ferrocarril: 1,2 millones de años de evolución humana al aire libre.',
+        address: 'Sierra de Atapuerca (recepción en CAREX / CAYAC)',
+        howToGet: 'A ~20–25 min en coche desde Burgos por la N-120 dirección Logroño (desvío Ibeas de Juarros / Atapuerca). NO se sube en coche particular: la visita sale en autobús guiado desde el centro de recepción con reserva previa (947 42 10 00).',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Yacimientos+de+Atapuerca',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Sitio_arqueol%C3%B3gico_de_Atapuerca',
+        context: [
+          '<strong>Un hallazgo accidental (1896–1901):</strong> La famosa Trinchera del Ferrocarril no la abrieron arqueólogos, sino una compañía minera británica que cortó la roca caliza para tender una vía férrea de hierro y carbón. Al seccionar la sierra, dejó al descubierto cuevas selladas y rellenas de sedimentos fósiles.',
+          '<strong>El arranque científico (1976–1991):</strong> En 1976, Trinidad de Torres halló los primeros restos humanos en la Sima de los Huesos mientras buscaba osos de las cavernas. Emiliano Aguirre inició las excavaciones sistemáticas en 1978 y, desde 1991, las codirigieron Juan Luis Arsuaga, José María Bermúdez de Castro y Eudald Carbonell.',
+          '<strong>¿Por qué aquí? El corredor de La Bureba:</strong> La sierra es un modesto relieve calizo (~1.080 m), pero controla el paso natural entre el valle del Ebro y la Meseta del Duero. Durante todo el Pleistoceno fue una "autopista" ecológica rica en agua, sílex, cuevas y manadas de herbívoros.',
+          '<strong>Más de un millón de años en secuencia continua:</strong> Atapuerca conserva al menos cinco poblaciones humanas distintas: los pioneros de la Sima del Elefante (<em>Homo aff. erectus</em>, ~1,1–1,4 Ma), <em>Homo antecessor</em> (~850.000 años, Gran Dolina), pre-neandertales (~430.000 años, Sima de los Huesos), neandertales y <em>Homo sapiens</em>.',
+          '<strong>Reconocimiento mundial:</strong> El equipo recibió el Premio Príncipe de Asturias en 1997 y la UNESCO declaró el sitio Patrimonio Mundial en el año 2000, convirtiéndolo en la referencia absoluta para entender el poblamiento humano de Europa Occidental.',
+          '<strong>Un yacimiento vivo cada verano:</strong> Cada campaña estival reúne a cientos de investigadores y estudiantes; lo que ves excavado en la Trinchera es solo una fracción de los metros de sedimento aún intactos.'
+        ],
+        parts: [
+          {
+            title: 'Sima del Elefante',
+            desc: 'Los niveles más antiguos: presencia humana de hasta 1,2–1,4 millones de años.'
+          },
+          {
+            title: 'Complejo Galería',
+            desc: 'Funcionaba como una trampa natural donde caían animales que aprovechaban los homínidos.'
+          },
+          {
+            title: 'Gran Dolina',
+            desc: 'Aquí apareció el Homo antecessor (~850.000 años) con marcas de corte que prueban el primer caso documentado de canibalismo gastronómico en Europa.'
+          }
+        ],
+        curiosities: [
+          '<strong>«Pink», el rostro más antiguo de Europa Occidental:</strong> Hallado en 2022 en la Sima del Elefante y publicado en <em>Nature</em> en 2025 (<em>Homo affinis erectus</em>, entre 1,1 y 1,4 millones de años), retrasó aún más el retrato facial de los primeros europeos.',
+          '<strong>Primer canibalismo documentado de la historia:</strong> En el nivel TD6 de Gran Dolina (~850.000 años), los huesos de al menos 11 individuos de <em>Homo antecessor</em> (muchos niños y jóvenes) muestran marcas de descarnado y fractura para extraer el tuétano: consumo alimentario o control territorial.',
+          '<strong>La Sima de los Huesos no se visita:</strong> Está a unos 500 m dentro de Cueva Mayor y exige descender un pozo espeleológico de 13 m. La visita guiada recorre los tres grandes cortes de la Trinchera (Sima del Elefante, Galería y Gran Dolina); los fósiles originales se ven después en el MEH.',
+          '<strong>Galería, una «nevera» natural:</strong> Funcionó como una sima-trampa donde caían ciervos, bisontes y caballos; los homínidos bajaban a aprovechar la carne compitiendo con grandes carnívoros como leones y hienas.',
+          '<strong>Dato práctico en la Trinchera:</strong> Al ser un corte abierto al viento en plena meseta burgalesa, la sensación térmica en diciembre suele ser varios grados más fría que en Burgos capital.'
+        ],
+        comparisons: [
+          '<strong>Atapuerca vs. Garganta de Olduvai (Tanzania):</strong> Olduvai es la cuna africana (2+ millones de años), mientras que Atapuerca es la gran ventana continua a la colonización humana de Europa Occidental.'
+        ],
+        dayWarning(day) {
+          if (day === 'fri') return 'Los viernes solo hay pase guiado a las 11:00.';
+          return null;
+        },
+        validate(day, startMin) {
+          const valid = [10 * 60, 11 * 60, 12 * 60, 13 * 60];
+          if (day === 'fri' && startMin !== 11 * 60) return [{ level: 'err', text: 'Viernes solo pase a las 11:00.' }];
+          if (day !== 'fri' && !valid.includes(startMin)) return [{ level: 'err', text: 'Pases Sáb/Dom: 10:00, 11:00, 12:00 o 13:00.' }];
+          return [];
+        }
+      },
+
+      carex: {
+        id: 'carex',
+        icon: '🪨',
+        name: 'CAREX (Arqueología Experimental)',
+        zone: 'Atapuerca',
+        zoneKey: 'atapuerca',
+        price: 7,
+        priceText: '7 € (5,50 € red.)',
+        hoursText: 'Mar–Dom: 09:30–15:00 (~1 h)',
+        teaser: 'Centro vivo junto a Atapuerca para ver talla de sílex, fuego, caza con propulsor y cabañas.',
+        address: 'Carretera de Atapuerca, s/n · Atapuerca',
+        howToGet: 'En el mismo pueblo de Atapuerca (junto al punto de salida/llegada de los autobuses a los yacimientos). 0 min en coche desde Atapuerca.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=CAREX+Atapuerca',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Atapuerca_(Burgos)',
+        context: [
+          '<strong>Ciencia práctica, no solo teatro:</strong> Inaugurado en 2013 junto al punto de salida de los autobuses a los yacimientos, el CAREX (Centro de Arqueología Experimental) aplica el método científico para comprobar cómo fabricaban herramientas, cazaban o hacían fuego nuestros antepasados.',
+          '<strong>Cómo funciona la arqueología experimental:</strong> Los especialistas replican útiles con materias primas locales (sílex, cuarcita, madera, asta, hueso), los usan en tareas reales y comparan las huellas microscópicas resultantes con las piezas auténticas excavadas en Atapuerca.',
+          '<strong>Recorrido cronológico al aire libre:</strong> El parque exterior atraviesa la evolución tecnológica humana desde el Paleolítico Inferior hasta el Neolítico y la Edad de los Metales, con cabañas reconstruidas, espacios de talla lítica, caza, arte rupestre y megalitismo.',
+          '<strong>El puente perfecto entre Trinchera y MEH:</strong> Mientras los yacimientos muestran la geología y el MEH los fósiles originales, el CAREX te permite entender en vivo el esfuerzo físico y la destreza mental detrás de cada piedra tallada.'
+        ],
+        parts: [
+          {
+            title: 'Zona interior (evolución técnica)',
+            desc: 'De los cantos tallados (Modo 1) a los bifaces (Modo 2), lascas musterienses, arcos, cerámica y metalurgia.'
+          },
+          {
+            title: 'Parque exterior y demostraciones',
+            desc: 'Reconstrucción de cabañas y talleres prácticos de talla lítica, encendido de fuego y tiro con propulsor.'
+          }
+        ],
+        curiosities: [
+          '<strong>Filo de bisturí prehistórico:</strong> Una lasca de sílex recién extraída alcanza un filo microscópico más cortante que muchos bisturís de acero quirúrgico (aunque se mella antes y exige técnica precisa para no destrozar el núcleo).',
+          '<strong>El propulsor, el «cohete» del Paleolítico:</strong> Esta sencilla varilla con gancho actúa como una palanca que alarga el brazo, multiplicando el alcance y la velocidad de una azagaya hasta 60–100 metros (frente a unos 25–30 m lanzada a mano).',
+          '<strong>El mito de «frotar dos palitos»:</strong> Hacer fuego por fricción o golpeando pirita contra sílex requiere maderas secas concretas, yesca preparada y ritmo constante; verlo en directo desmonta la idea de que nuestros ancestros eran torpes.',
+          '<strong>Tecnología que cambió el cerebro:</strong> Tallar un bifaz simétrico exige planificar varios golpes por adelantado, una capacidad cognitiva directamente ligada a la evolución del lenguaje y la transmisión cultural.'
+        ],
+        comparisons: [
+          '<strong>CAREX vs. MEH:</strong> El MEH es ciencia, fósiles reales y museo arquitectónico; el CAREX es práctico, táctil y pensado para entender la tecnología prehistórica en vivo.'
+        ],
+        validate(day, startMin, endMin) {
+          if (startMin < 9 * 60 + 30 || endMin > 15 * 60) return [{ level: 'err', text: 'CAREX abre 09:30–15:00.' }];
+          return [];
+        }
+      },
+
+      meh: {
+        id: 'meh',
+        icon: '🧬',
+        name: 'Museo de la Evolución Humana (MEH)',
+        zone: 'Centro',
+        zoneKey: 'centro',
+        price: 6,
+        priceText: '6 € (4 € red.)',
+        hoursText: 'Vie/Sáb: 10:00–20:00 · Dom: 10:00–15:00',
+        teaser: 'Fósiles originales de Atapuerca (Miguelón, Excalibur, Homo antecessor) y esculturas hiperrealistas.',
+        address: 'Paseo Sierra de Atapuerca, s/n · Centro (junto al río)',
+        howToGet: 'Cruzando el Puente de San Pablo desde el casco antiguo (5 min a pie desde la Catedral o el Espolón).',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Museo+de+la+Evolucion+Humana+Burgos',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Museo_de_la_Evoluci%C3%B3n_Humana',
+        context: [
+          '<strong>La casa de los fósiles originales (2010):</strong> Inaugurado en julio de 2010 sobre el antiguo convento de San Pablo, el MEH custodia las piezas auténticas de Atapuerca y forma un triángulo científico-cultural junto al vecino CENIEH (Centro Nacional de Investigación sobre la Evolución Humana).',
+          '<strong>Arquitectura que mira a la Sierra:</strong> Diseñado por Juan Navarro Baldeweg, su enorme caja acristalada con grandes vigas metálicas rojas evoca la luz, los estratos y el paisaje de la Sierra de Atapuerca, con módulos interiores de colores que estructuran el recorrido.',
+          '<strong>Planta -1, el corazón del museo:</strong> Aquí están las vitrinas climatizadas con los fósiles originales de Gran Dolina y la Sima de los Huesos, acompañados por maquetas a gran escala de los yacimientos.',
+          '<strong>Planta 0, de Darwin al rostro humano:</strong> Recorre la teoría de la evolución —incluyendo una reproducción del <em>HMS Beagle</em>— y la espectacular galería de diez reconstrucciones hiperrealistas de homínidos creadas por la paleoartista Elisabeth Daynès.',
+          '<strong>Plantas 1 y 2, mente y ecosistemas:</strong> La planta 1 explora la evolución cultural (cerebro, lenguaje, herramientas y arte) y la planta 2 recrea los tres grandes escenarios donde evolucionó el género <em>Homo</em>: selva, sabana y tundra/estepa.',
+          '<strong>Por qué es único en Europa:</strong> En pocos metros puedes ver la mayor colección mundial de fósiles de una misma población pre-neandertal (~430.000 años, unos 29 individuos en la Sima de los Huesos) junto a los restos de <em>Homo antecessor</em>.'
+        ],
+        parts: [
+          {
+            title: 'Planta -1 · Atapuerca (Fósiles originales)',
+            desc: 'La planta imprescindible. Vitrinas climáticas con el Homo antecessor de Gran Dolina (~850.000 años) y los pre-neandertales de la Sima de los Huesos (~430.000 años): Miguelón (Cráneo nº 5) y el bifaz rojo Excalibur.'
+          },
+          {
+            title: 'Planta 0 · Evolución biológica',
+            desc: 'Darwin, réplica a escala real de la proa del HMS Beagle y 10 esculturas hiperrealistas de homínidos de Elisabeth Daynès.'
+          },
+          {
+            title: 'Planta 1 · Evolución cultural',
+            desc: 'Dominio del fuego, herramientas, arte, música y evolución de la mente humana.'
+          },
+          {
+            title: 'Planta 2 · Ecosistemas',
+            desc: 'Sabana, selva y tundra/estepa para entender cómo el clima moldeó nuestra especie.'
+          }
+        ],
+        curiosities: [
+          '<strong>Miguelón (Cráneo nº 5):</strong> El cráneo fósil mejor conservado de su época (~430.000 años), bautizado en julio de 1992 en honor a Miguel Induráin. Sufrió una infección dental gravísima que le deformó la cara y probablemente le causó septicemia; sobrevivir meses incapacitado demuestra que su grupo lo cuidó.',
+          '<strong>Elvis (Pelvis nº 1):</strong> La pelvis más completa del registro fósil humano, perteneciente a un varón adulto alto y muy corpulento (~1,75 m y ~90–95 kg) con artrosis lumbar; su apodo guiña a «Elvis the Pelvis».',
+          '<strong>Bifaz «Excalibur»:</strong> Un hacha de mano de cuarcita roja y amarilla sin señales de uso, única herramienta hallada entre los esqueletos de la Sima de los Huesos. Se interpreta como una posible ofrenda funeraria, el gesto simbólico más antiguo documentado en Europa.',
+          '<strong>Benjamina (Cráneo nº 14):</strong> Perteneció a una niña con craneosinostosis (fusión prematura de los huesos del cráneo) que habría provocado discapacidad severa; el hecho de que viviera hasta los ~10 años es una prueba conmovedora de solidaridad prehistórica.',
+          '<strong>Mírales a los ojos en la Planta 0:</strong> Las esculturas de Elisabeth Daynès se modelan directamente sobre moldes de los cráneos reales con silicona, pelo natural y prótesis oculares; el parecido con rasgos humanos actuales impresiona en persona.'
+        ],
+        comparisons: [
+          '<strong>MEH vs. Museo de Historia Natural de Londres / Neanderthal Museum:</strong> El MEH destaca por tener en un solo lugar la mayor colección mundial de fósiles de una misma población humana antigua (Sima de los Huesos).'
+        ],
+        validate(day, startMin, endMin) {
+          const close = day === 'sun' ? 15 * 60 : 20 * 60;
+          if (startMin < 10 * 60 || endMin > close) return [{ level: 'err', text: `MEH cierra a las ${day === 'sun' ? '15:00' : '20:00'}.` }];
+          return [];
+        }
+      },
+
+      castillo: {
+        id: 'castillo',
+        icon: '🏯',
+        name: 'Castillo de Burgos y Mirador',
+        zone: 'Cerro',
+        zoneKey: 'cerro',
+        price: 0,
+        priceText: 'Gratis (recinto y pasarelas)',
+        hoursText: 'Todos los días: 10:00–18:00 (último acceso 17:30)',
+        teaser: 'Fortaleza fundacional del 884 con las mejores vistas de la Catedral y la ciudad.',
+        address: 'Cerro de San Miguel, s/n',
+        howToGet: 'A pie: subida empinada pero corta (12–15 min) desde detrás de la Catedral / Arco de San Esteban. En coche: 8–10 min subiendo por la Carretera del Castillo.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Castillo+de+Burgos',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Castillo_de_Burgos',
+        context: [
+          '<strong>El germen fundacional de Burgos (884):</strong> Aquí nació la ciudad. En el año <strong>884</strong>, por orden del rey asturiano <strong>Alfonso III</strong>, el conde <strong>Diego Rodríguez Porcelos</strong> alzó en el Cerro de San Miguel la plaza fortificada (<em>burgus</em>) para frenar las incursiones musulmanas.',
+          '<strong>De fortaleza fronteriza a palacio real:</strong> <strong>Alfonso X el Sabio</strong> (s. XIII) amplió y reforzó sus defensas, y en el siglo XV <strong>Enrique IV</strong> lo convirtió en lujoso palacio-fortaleza; durante la guerra sucesoria (1475–1476) resistió un largo asedio de las tropas de Isabel la Católica.',
+          '<strong>Prisión de Estado y polvorín:</strong> Al desplazarse la corte en el siglo XVI, sirvió como prisión de nobles y reyes cautivos y después como escuela de artillería y almacén de pólvora; un gran incendio en <strong>1736</strong> arrasó buena parte del palacio interior.',
+          '<strong>Bastión napoleónico (1812):</strong> En la Guerra de la Independencia, los franceses lo fortificaron a conciencia y lograron resistir el duro <strong>asedio del duque de Wellington</strong> en otoño de 1812, uno de los mayores reveses del general británico en España.',
+          '<strong>La voladura de 1813:</strong> Al retirarse de Burgos el <strong>13 de junio de 1813</strong>, las tropas de Napoleón minaron y destruyeron el castillo para no dejarlo utilizable al enemigo, reduciéndolo a ruinas.',
+          '<strong>Por qué importa hoy:</strong> El recinto recuperado (con pasarelas visitables de forma gratuita) y el <strong>Mirador del Castillo</strong> permiten leer la geografía defensiva que dio origen a Castilla y contemplar las agujas de la Catedral a la altura de los ojos.'
+        ],
+        parts: [
+          {
+            title: 'Mirador del Cerro de San Miguel',
+            desc: 'La panorámica clásica de Burgos: las agujas de la Catedral en primer plano y toda la vega del Arlanzón.'
+          },
+          {
+            title: 'Recinto arqueológico y pasarelas',
+            desc: 'Ruinas consolidadas de las murallas, patio de armas y torre del homenaje (pozo de 61 m y galerías subterráneas cerrados temporalmente tras la reapertura parcial de 2026).'
+          }
+        ],
+        curiosities: [
+          '<strong>Una explosión letal para los propios franceses:</strong> La detonación de las 6 de la mañana del <strong>13 de junio de 1813</strong> fue tan brutal —y precipitada— que mató a <strong>más de 200 soldados franceses</strong> rezagados, dañó casas del centro y reventó casi todas las vidrieras góticas de la Catedral.',
+          '<strong>Un pozo medieval de más de 61 metros:</strong> Para resistir asedios largos se excavó en la roca caliza un asombroso pozo de <strong>61,5 metros de profundidad</strong> con escaleras de caracol superpuestas y galerías subterráneas (<em>"Cueva del Moro"</em>); actualmente el pozo y las galerías permanecen cerrados temporalmente.',
+          '<strong>Rapaces a un paso del castillo:</strong> En el mismo parque del Cerro de San Miguel se encuentra el <strong>Centro de Biodiversidad de Burgos</strong> (antiguo Centro de Divulgación de Aves), donde pueden verse rapaces irrecuperables como buitres leonados, búhos reales y águilas.',
+          '<strong>La mejor panorámica al atardecer:</strong> El <strong>Mirador del Castillo</strong>, en la ladera sur, ofrece el encuadre frontal más icónico del cimborrio y las agujas de la Catedral, cuya piedra blanca se tiñe de dorado con la última luz del día.'
+        ],
+        comparisons: [
+          '<strong>Castillo de Burgos vs. Alcázar de Segovia:</strong> Segovia se conservó intacto como palacio; Burgos quedó en ruina romántica tras la voladura napoleónica, pero ofrece un mirador urbano espectacular.'
+        ],
+        validate(day, startMin, endMin) {
+          if (startMin < 10 * 60 || startMin > 17 * 60 + 30 || endMin > 18 * 60) {
+            return [{ level: 'err', text: 'Castillo abierto 10:00–18:00 (último acceso 17:30).' }];
+          }
+          return [];
+        }
+      },
+
+      aves: {
+        id: 'aves',
+        icon: '🦅',
+        name: 'Centro de Biodiversidad (Aves)',
+        zone: 'Cerro',
+        zoneKey: 'cerro',
+        price: 0,
+        priceText: 'Gratis',
+        hoursText: 'Vie: 09:00–16:00 · Sáb: 09:00–17:00 (guiada 12:00) · Dom: 09:00–15:00',
+        teaser: 'Aviario con rapaces irrecuperables (buitres, búhos reales, águilas) pegado al Castillo.',
+        address: 'Carretera del Castillo, 12 · Cerro de San Miguel',
+        howToGet: 'En lo alto del Cerro de San Miguel, literalmente pegado al recinto del Castillo (2 min a pie entre ambos).',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Centro+de+Biodiversidad+de+Burgos+Cerro+de+San+Miguel',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Parque_del_Castillo_(Burgos)',
+        context: [
+          '<strong>Dónde está realmente:</strong> Aunque a veces se confunde con Fuentes Blancas, el Centro de Biodiversidad de Burgos (antiguo Centro de Divulgación de Aves, creado en 1994) se ubica en lo alto del Cerro de San Miguel, integrado en el Parque del Castillo.',
+          '<strong>No es un zoo, sino refugio educativo:</strong> Gestionado por el Ayuntamiento de Burgos, acoge aves irrecuperables procedentes de centros de recuperación —ejemplares que por electrocución, atropellos, disparos o impronta humana no pueden sobrevivir en libertad— para acercar su conservación al público.',
+          '<strong>Burgos, bisagra biológica de España:</strong> La provincia concentra una biodiversidad extraordinaria porque une la España atlántica (húmeda y montañosa al norte) con la mediterránea (páramos y meseta al sur), además de ser paso migratorio clave entre Europa y África.',
+          '<strong>Qué se observa en la visita:</strong> Amplios recintos con rapaces diurnas y nocturnas (buitre leonado, búho real, águila calzada, águila culebrera, cernícalo, gavilán, lechuza) y paneles didácticos sobre ecosistemas urbanos, bosques de ribera y cajas nido.'
+        ],
+        parts: [
+          {
+            title: 'Aviario de rapaces irrecuperables',
+            desc: 'Ejemplares que no pueden volver a la naturaleza: buitre leonado, búho real, águila calzada y culebrera, cernícalo y gavilán.'
+          },
+          {
+            title: 'Sala interpretativa',
+            desc: 'Rutas migratorias y ecosistemas forestales de la provincia.'
+          }
+        ],
+        curiosities: [
+          '<strong>Un «bosque isla» en pleno centro:</strong> El Cerro de San Miguel era una colina pedregosa y pelada hasta su reforestación a finales del s. XIX y principios del XX; hoy es un refugio verde donde anidan y duermen decenas de especies urbanas.',
+          '<strong>Gigantes del cielo burgalés:</strong> El buitre leonado —protagonista de los cañones calizos de la provincia, como las Hoces del Alto Ebro o Yecla— supera los 2,5 metros de envergadura, una escala que impresiona ver a pocos metros.',
+          '<strong>Aliados invisibles contra plagas:</strong> Una sola pareja de lechuzas o cernícalos puede consumir cientos de roedores e insectos al año, razón por la cual las ciudades modernas instalan cada vez más cajas nido en torres y murallas.',
+          '<strong>Parada ágil combinada con el Castillo:</strong> El recorrido lleva apenas 30–45 minutos y se encaja sin esfuerzo justo antes o después de asomarse al Castillo y al Mirador de San Miguel.'
+        ],
+        comparisons: [
+          '<strong>Centro de Biodiversidad vs. zoo tradicional:</strong> Es un centro pequeño y cercano centrado en fauna autóctona recuperada y divulgación.'
+        ],
+        validate(day, startMin, endMin) {
+          const close = day === 'fri' ? 16 * 60 : (day === 'sat' ? 17 * 60 : 15 * 60);
+          if (startMin < 9 * 60 || endMin > close) return [{ level: 'err', text: `Cierra a las ${Math.floor(close / 60)}:00.` }];
+          return [];
+        }
+      },
+
+      fuentes_blancas: {
+        id: 'fuentes_blancas',
+        icon: '🦆',
+        name: 'Parque y Humedal de Fuentes Blancas',
+        zone: 'Este',
+        zoneKey: 'este',
+        price: 0,
+        priceText: 'Gratis',
+        hoursText: 'Abierto 24 h (visitar con luz solar; ocaso 17:42 h)',
+        teaser: 'Meandro natural del río Arlanzón con lagunas, sauces y aves acuáticas junto a la Cartuja.',
+        address: 'Parque de Fuentes Blancas · Este de Burgos',
+        howToGet: 'A 10–12 min en coche desde el centro (o paseo llano de ~35 min siguiendo la orilla del Arlanzón hacia el este). Pegado a la Cartuja de Miraflores.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Humedal+de+Fuentes+Blancas+Burgos',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Parque_de_Fuentes_Blancas',
+        context: [
+          '<strong>El gran pulmón verde del Arlanzón:</strong> Con unas 130 hectáreas de bosque de ribera, pinares y praderas al este de la ciudad, conecta el centro de Burgos con la Cartuja de Miraflores a través de un llano paseo fluvial y carril bici (~3–4 km).',
+          '<strong>Un humedal nacido de un meandro abandonado:</strong> El Humedal de Fuentes Blancas ocupa una antigua madre vieja del río Arlanzón y viejas charcas restauradas ecológicamente, conformando uno de los enclaves de mayor riqueza biológica del cinturón verde burgalés.',
+          '<strong>Paisaje de agua y galería:</strong> Mezcla lagunas someras con nenúfares amarillos, espadañas y carrizales, arropadas por sauces, chopos, fresnos y alisos que amortiguan crecidas y sirven de refugio térmico a la fauna.',
+          '<strong>Observación de aves en libertad:</strong> Sus pasarelas y observatorios de madera permiten avistar durante todo el año ánades reales, fochas, pollas de agua, garzas reales y zampullines, además de martines pescadores y pájaros carpinteros (pito real y pico picapinos) si vas en silencio.'
+        ],
+        parts: [
+          {
+            title: 'Observatorios y pasarelas del humedal',
+            desc: 'Lagunas con nenúfares, sauces y chopos donde observar ánades reales, garzas reales, fochas y, con suerte, martín pescador.'
+          }
+        ],
+        curiosities: [
+          '<strong>La «playa» de interior de Burgos:</strong> Desde mediados del siglo XX, Fuentes Blancas cuenta con una famosa playa fluvial artificial de arena junto al Arlanzón, estampa veraniega clásica de una ciudad a más de 850 metros de altitud.',
+          '<strong>La Fuente del Prior:</strong> Manantial histórico situado en el parque, ligado tradicionalmente a los monjes de la cercana Cartuja de Miraflores y muy valorado durante siglos por la pureza de sus aguas.',
+          '<strong>Corredor ecológico directo a la ciudad:</strong> Al seguir el curso continuo del Arlanzón, el parque funciona como una autopista natural por la que nutrias, garzas y pequeñas aves forestales penetran casi hasta el casco histórico.',
+          '<strong>Mejor hora para ir:</strong> A primera hora de la mañana o al caer la tarde (especialmente en invierno, con nieblas bajas sobre el agua) es cuando más fauna se deja ver en el humedal y menos ruido hay en los senderos.'
+        ],
+        comparisons: [
+          '<strong>Fuentes Blancas vs. El Retiro:</strong> No es un jardín palaciego geométrico, sino un bosque de ribera y humedal natural muy tranquilo.'
+        ],
+        validate(day, startMin, endMin) {
+          if (endMin > 17 * 60 + 42) return [{ level: 'warn', text: 'Anochece a las 17:42 h.' }];
+          return [];
+        }
+      },
+
+      cartuja: {
+        id: 'cartuja',
+        icon: '🕯️',
+        name: 'Cartuja de Miraflores',
+        zone: 'Este',
+        zoneKey: 'este',
+        price: 5,
+        priceText: '5 € (audioguía incl.)',
+        hoursText: 'Vie/Sáb: 10:15–15:00 y 16:00–18:00 · Dom: 11:00–15:00 y 16:00–18:00',
+        teaser: 'Panteón real de los padres de Isabel la Católica con obras maestras en alabastro de Gil de Siloé.',
+        address: 'Carretera de Fuentes Blancas, km 3,5 · Este',
+        howToGet: 'A 12 min en coche desde el centro atravesando el Parque de Fuentes Blancas (aparcamiento gratuito en la puerta).',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cartuja+de+Miraflores+Burgos',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Cartuja_de_Miraflores',
+        context: [
+          '<strong>De cazadero real a panteón Trastámara:</strong> En 1441, Juan II de Castilla cedió a la Orden de la Cartuja el antiguo palacio de recreo de su padre, Enrique III, a 3 km de Burgos. Tras un incendio en 1452, su hija Isabel la Católica relanzó las obras (1484–1499) para convertirlo en el mausoleo monumental de sus padres y su hermano.',
+          '<strong>Maestros europeos del gótico tardío:</strong> La arquitectura lleva la firma de Juan de Colonia y su hijo Simón de Colonia (nave única sobria y ábside poligonal, acorde al rigor cartujo), mientras que la explosión escultórica interior es obra cumbre de Gil de Siloé, el gran genio del gótico hispanoflamenco.',
+          '<strong>El silencio cartujo:</strong> Fundada por San Bruno en 1084, la orden combina vida eremítica y comunitaria: los monjes habitan celdas individuales con pequeño huerto en silencio casi absoluto, reuniéndose solo para oficios litúrgicos y el paseo semanal.',
+          '<strong>Un programa político en piedra:</strong> Isabel la Católica no solo honraba a su familia: al levantar un panteón deslumbrante para Juan II, Isabel de Portugal y el infante Alfonso, legitimaba su propia rama dinástica al trono de Castilla.',
+          '<strong>Comunidad viva hoy:</strong> La Cartuja sigue habitada por una pequeña comunidad de monjes cartujos; se visita la iglesia y sus capillas (la zona de clausura permanece cerrada al público).'
+        ],
+        parts: [
+          {
+            title: 'Sepulcro de Juan II e Isabel de Portugal (1489–1493)',
+            desc: 'Tallado en alabastro por Gil de Siloé con forma de estrella de ocho puntas (cuadrado + cruz, símbolo celestial). Parece encaje.'
+          },
+          {
+            title: 'Retablo Mayor circular (1496–1499)',
+            desc: 'Diseño único en forma de rueda/mandorla alrededor de Cristo crucificado. Según la tradición, se doró con el primer oro llegado de América.'
+          },
+          {
+            title: 'San Bruno de Manuel Pereira (s. XVII)',
+            desc: 'Estatua en madera policromada de realismo asombroso en una capilla lateral.'
+          }
+        ],
+        curiosities: [
+          '<strong>La estrella de alabastro (1489–1493):</strong> El sepulcro de Juan II e Isabel de Portugal, tallado por Gil de Siloé, tiene planta de estrella de ocho puntas (fusión de cuadrado y cruz griega, símbolo de perfección celeste) con un nivel de filigrana que parece encaje.',
+          '<strong>El oro de América en el Retablo Mayor (1496–1499):</strong> Gil de Siloé rompió con los retablos cuadriculados al crear un enorme círculo de ángeles en torno a Cristo crucificado (policromado por Diego de la Cruz). Según la tradición, se doró con uno de los primeros envíos de oro americano traídos por Colón.',
+          '<strong>«No habla porque es cartujo»:</strong> Ante la sobrecogedora estatua de San Bruno en madera policromada (Manuel Pereira, s. XVII), el rey Felipe IV exclamó admirado: «No le falta más que hablar»; a lo que respondieron: «No habla porque es cartujo».',
+          '<strong>El infante arrodillado:</strong> El sepulcro del infante Alfonso (muerto con solo 14 años en 1468, lo que abrió el camino al trono a su hermana Isabel) innova al mostrarlo orando de rodillas en lugar de yacente.',
+          '<strong>Un Van der Weyden viajero:</strong> El célebre <em>Tríptico de Miraflores</em> de Rogier van der Weyden —donado por Juan II— fue sustraído durante la Guerra de la Independencia y hoy está en la Gemäldegalerie de Berlín; en la iglesia se conserva una copia histórica.'
+        ],
+        comparisons: [
+          '<strong>Cartuja de Miraflores vs. Capilla Real de Granada:</strong> En Granada descansan los Reyes Católicos (estilo ya renacentista); en Miraflores descansan los <em>padres</em> de Isabel la Católica, en el apogeo del gótico tardío hispanoflamenco.'
+        ],
+        validate(day, startMin, endMin) {
+          const mStart = day === 'sun' ? 11 * 60 : 10 * 60 + 15;
+          const inM = startMin >= mStart && endMin <= 15 * 60;
+          const inA = startMin >= 16 * 60 && endMin <= 18 * 60;
+          if (!inM && !inA) return [{ level: 'err', text: `Cerrada en esa franja.` }];
+          return [];
+        }
+      },
+
+      huelgas: {
+        id: 'huelgas',
+        icon: '👑',
+        name: 'Monasterio de Las Huelgas',
+        zone: 'Las Huelgas',
+        zoneKey: 'huelgas',
+        price: 9,
+        priceText: '9 € (visita guiada obligatoria)',
+        hoursText: 'Vie/Sáb: 10:00–14:00 y 16:00–18:30 · Dom: 10:30–15:00 (último acceso 14:00)',
+        bookingNote: '⚠️ Visita guiada obligatoria (~1 h); muy recomendable reservar online en Patrimonio Nacional.',
+        teaser: 'Real abadía cisterciense de 1187, panteón de reyes castellanos y hogar del Pendón de las Navas de Tolosa.',
+        address: 'Plaza Compás, s/n · Barrio de Las Huelgas (oeste)',
+        howToGet: 'A 10 min en coche o ~20 min caminando llano por el Paseo de la Isla hacia el oeste.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Monasterio+de+Santa+Maria+la+Real+de+Las+Huelgas',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Monasterio_de_Santa_Mar%C3%ADa_la_Real_de_Las_Huelgas',
+        context: [
+          '<strong>Fundación regia (1187):</strong> Creado por Alfonso VIII de Castilla y su esposa inglesa Leonor de Plantagenet (hija de Leonor de Aquitania) en unas fértiles tierras de recreo —«huelgas»— junto al Arlanzón, como abadía cisterciense femenina y gran Panteón Real de Castilla.',
+          '<strong>La abadesa más poderosa de Europa:</strong> Siempre de sangre real o altísima nobleza, la abadesa de Las Huelgas ejercía jurisdicción civil, penal y casi episcopal (<em>nullius dioecesis</em>) sobre decenas de villas y monasterios, sin depender del obispo de Burgos: solo rendía cuentas al Rey y al Papa.',
+          '<strong>Cruce único de estilos:</strong> El conjunto es un puente entre el románico tardío y el gótico temprano (de influencia francesa y Plantagenet), sorprendentemente enriquecido con exquisitas yeserías mudéjares talladas por artesanos hispanomusulmanes en pleno corazón cristiano.',
+          '<strong>Escenario de coronaciones y caballería:</strong> Entre sus muros fueron armados caballeros y coronados reyes castellanos como Fernando III el Santo o Alfonso XI, convirtiendo al monasterio en el gran santuario político de la Corona durante los siglos XIII y XIV.',
+          '<strong>Patrimonio Nacional y clausura viva:</strong> Hoy sigue habitado por monjas cistercienses y gestionado por Patrimonio Nacional; su visita guiada obligatoria incluye la iglesia, el claustro gótico de San Fernando, las Claustrillas románicas y el irrepetible Museo de Telas Medievales.'
+        ],
+        parts: [
+          {
+            title: 'Panteón Real (naves de la iglesia)',
+            desc: 'Decenas de sepulcros reales medievales (Alfonso VIII, Leonor, Enrique I, Berenguela). Muchos conservaron vestiduras textiles únicas tras abrirse en el s. XX.'
+          },
+          {
+            title: 'Museo de Ricas Telas y Pendón de las Navas (1212)',
+            desc: 'Conserva el célebre tapiz/pendón almohade capturado en la batalla de las Navas de Tolosa y telas medievales intactas.'
+          },
+          {
+            title: 'Claustro de San Fernando y Claustrillas',
+            desc: 'Claustro románico ("Las Claustrillas") con restos de yeserías mudéjares rarísimas en Castilla la Vieja.'
+          }
+        ],
+        curiosities: [
+          '<strong>El Pendón de Las Navas de Tolosa (1212):</strong> Joya textil almohade de seda y oro (~3,3 × 2,2 m) arrebatada de la tienda del califa Al-Nasir tras la decisiva batalla de 1212 y enviada por Alfonso VIII como trofeo votivo al monasterio.',
+          '<strong>El Santiago articulado que armaba reyes:</strong> Para no arrodillarse ante ningún mortal, monarcas como Alfonso XI usaban una talla gótica de Santiago Apóstol con brazo derecho articulado que bajaba la espada sobre su hombro y les daba el espaldarazo.',
+          '<strong>El tesoro textil que escapó a Napoleón:</strong> En 1808 las tropas francesas saquearon casi todos los sepulcros reales, pero dejaron intacto el del infante Fernando de la Cerda (muerto en 1275). Al abrirlo en 1942 apareció su ajuar completo de sedas, brocados de oro y birrete, origen del único Museo de Telas Medievales del mundo.',
+          '<strong>Las Claustrillas (finales s. XII):</strong> El claustro románico original, íntimo y de columnas pareadas con capiteles finísimos, contrasta con la monumentalidad del gran Claustro de San Fernando y sus bóvedas con decoración mudéjar.',
+          '<strong>Cuna de la música medieval:</strong> El <em>Códice de Las Huelgas</em> (c. 1300), manuscrito polifónico conservado aquí, es una de las fuentes musicales más importantes de toda la Edad Media europea.'
+        ],
+        comparisons: [
+          '<strong>Las Huelgas vs. Abadía de Fontevraud (Francia):</strong> Leonor de Plantagenet replicó en Burgos el modelo de panteón real dinástico de Fontevraud, donde estaban enterrados sus padres en Francia.'
+        ],
+        validate(day, startMin, endMin) {
+          if (day === 'sun') {
+            if (startMin < 10 * 60 + 30 || startMin > 14 * 60 || endMin > 15 * 60) return [{ level: 'err', text: 'Domingos: 10:30–15:00 (último pase 14:00).' }];
+          } else {
+            const inM = startMin >= 10 * 60 && endMin <= 14 * 60;
+            const inA = startMin >= 16 * 60 && endMin <= 18 * 60 + 30;
+            if (!inM && !inA) return [{ level: 'err', text: 'Vie/Sáb: 10:00–14:00 y 16:00–18:30.' }];
+          }
+          return [];
+        }
+      },
+
+      isla: {
+        id: 'isla',
+        icon: '🌿',
+        name: 'Paseo de la Isla y compras',
+        zone: 'Centro',
+        zoneKey: 'centro',
+        price: 0,
+        priceText: 'Gratis',
+        hoursText: 'Espacio público abierto 24 h',
+        teaser: 'Jardín botánico romántico del s. XIX junto al río con portadas románicas trasladadas.',
+        address: 'Paseo de la Isla · Junto al Arlanzón',
+        howToGet: 'Nace justo al oeste del Arco de Santa María y conecta caminando con el Monasterio de Las Huelgas.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Paseo+de+la+Isla+Burgos',
+        wikiUrl: 'https://es.wikipedia.org/wiki/Paseo_de_la_Isla',
+        context: [
+          '<strong>De isla fluvial a parque romántico (s. XIX):</strong> El Paseo de la Isla nació a finales del siglo XIX sobre una antigua lengua de tierra rodeada por cauces del río Arlanzón, transformada en un elegante <strong>jardín romántico</strong> al estilo inglés al oeste del centro histórico.',
+          '<strong>Un jardín botánico junto al río:</strong> A lo largo de casi un kilómetro reúne más de un centenar de especies arbóreas de distintos continentes (cedros, secuoyas, cipreses y sauces), fuentes ornamentales y pequeñas grutas con cascada.',
+          '<strong>El Palacio de la Isla (1883):</strong> En el entorno del parque se alza este palacete historicista construido por el abogado Juan Muguiro. Durante la Guerra Civil funcionó como <strong>cuartel general y residencia de Franco</strong> (1937–1939); hoy es sede del Instituto Castellano y Leonés de la Lengua.',
+          '<strong>Museo lapidario al aire libre:</strong> Entre sus paseos se reubicaron elementos arquitectónicos salvados de edificios desaparecidos de la provincia, convirtiendo el parque en un inesperado recorrido patrimonial.',
+          '<strong>Compras con sabor local:</strong> El eje entre la Isla, el Espolón y la Plaza Mayor es ideal para llevarse productos burgaleses auténticos: morcilla IGP, queso fresco, alubias rojas de Ibeas, vino de Ribera del Duero/Arlanza y repostería tradicional.'
+        ],
+        parts: [
+          {
+            title: 'Monumentos trasladados',
+            desc: 'A lo largo del paseo verás portadas románicas salvadas de pueblos abandonados (Cerezo de Río Tirón), los Arcos de Castilfalé y fuentes históricas.'
+          },
+          {
+            title: 'Compras gastronómicas de despedida',
+            desc: 'De vuelta hacia el centro, perfecto para comprar morcilla, queso fresco de Burgos o yemas.'
+          }
+        ],
+        curiosities: [
+          '<strong>Joyas medievales "viajeras":</strong> Paseando te cruzarás de golpe con los <strong>Arcos de Castilfalé</strong> (procedentes del desaparecido palacio renacentista homónimo) y la <strong>portada románica de Cerezo de Río Tirón</strong> (s. XII), trasladada piedra a piedra para salvarla de la ruina y el expolio.',
+          '<strong>La pila románica y la Gruta de la Cascada:</strong> En el parque también se conserva una pila bautismal románica procedente de Mazuelo de Muñó y la fotogénica <strong>Gruta de la Cascada</strong>, icono del Burgos decimonónico.',
+          '<strong>Truco para comprar morcilla y queso:</strong> Pide la <strong>morcilla de Burgos IGP</strong> envasada al vacío (y elige entre suave o picante) para viajar sin olores; el <strong>queso fresco</strong> es muy delicado, así que conviene comprarlo justo antes de partir o llevar bolsa isotérmica.',
+          '<strong>Recuerdos dulces de tradición:</strong> En las tiendas tradicionales y obradores del centro merece la pena buscar <strong>yemas de Burgos</strong>, <strong>almendras garrapiñadas</strong> o pastas artesanales que mantienen vivas recetas castellanas de siglos.'
+        ],
+        comparisons: [
+          '<strong>Paseo de la Isla vs. Campo Grande (Valladolid):</strong> Comparte el encanto de jardín histórico decimonónico castellano pensado para pasear sin prisa.'
+        ],
+        validate() { return []; }
+      }
+    };
+
+    const DAY_INFO = {
+      fri: { title: 'Viernes 11 de diciembre', sub: 'Catedral + Centro + Castillo + Aves' },
+      sat: { title: 'Sábado 12 de diciembre', sub: 'MEH + Atapuerca + CAREX + Este' },
+      sun: { title: 'Domingo 13 de diciembre', sub: 'Las Huelgas + Paseo de la Isla' }
+    };
+
+    const DEFAULT_PLAN = [
+      { uid: 'v1', placeId: 'catedral', day: 'fri', start: '', duration: 125, done: false },
+      { uid: 'v2', placeId: 'cordon', day: 'fri', start: '', duration: 35, done: false },
+      { uid: 'v3', placeId: 'arco_puentes', day: 'fri', start: '', duration: 35, done: false },
+      { uid: 'v7', placeId: 'plaza_espolon', day: 'fri', start: '', duration: 30, done: false },
+      { uid: 'v5', placeId: 'castillo', day: 'fri', start: '', duration: 45, done: false },
+      { uid: 'v6', placeId: 'meh', day: 'sat', start: '', duration: 135, done: false },
+      { uid: 's1', placeId: 'atapuerca', day: 'sat', start: '', duration: 90, done: false },
+      { uid: 's2', placeId: 'carex', day: 'sat', start: '', duration: 60, done: false },
+      { uid: 's4', placeId: 'fuentes_blancas', day: 'sat', start: '', duration: 55, done: false },
+      { uid: 's5', placeId: 'cartuja', day: 'sat', start: '', duration: 75, done: false },
+      { uid: 'd1', placeId: 'huelgas', day: 'sun', start: '', duration: 75, done: false },
+      { uid: 'd2', placeId: 'isla', day: 'sun', start: '', duration: 60, done: false },
+      { uid: 'u_1796813111413_87', placeId: 'aves', day: 'fri', start: '', duration: 60, done: false }
+    ];
+
+    const DB_BASE_URL = 'https://viaje-burgos-2026-default-rtdb.europe-west1.firebasedatabase.app/plans';
+
+    const STORAGE_KEY = 'burgos_itinerary_v5';
+    const ACTIVE_PLAN_ID_KEY = 'burgos_active_plan_id';
+    const ACTIVE_PLAN_NAME_KEY = 'burgos_active_plan_name';
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(DEFAULT_PLAN);
+    let activePlanId = localStorage.getItem(ACTIVE_PLAN_ID_KEY) || 'plan-original';
+    let activePlanName = localStorage.getItem(ACTIVE_PLAN_NAME_KEY) || 'Plan original';
+    let addTargetDay = 'fri';
+    let draggedUid = null;
+    let currentModalPlaceId = null;
+    let currentModalUid = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2700);
+    }
+
+    function updateActivePlanBadge() {
+      const pill = document.getElementById('active-plan-pill');
+      if (pill) pill.textContent = `📋 ${activePlanName || 'Plan original'}`;
+    }
+
+    function setActivePlanMeta(id, name) {
+      activePlanId = id || 'plan-original';
+      activePlanName = name || 'Plan original';
+      localStorage.setItem(ACTIVE_PLAN_ID_KEY, activePlanId);
+      localStorage.setItem(ACTIVE_PLAN_NAME_KEY, activePlanName);
+      updateActivePlanBadge();
+    }
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function toMin(hhmm) {
+      if (!hhmm || !hhmm.includes(':')) return null;
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function slugifyPlanName(name) {
+      const slug = name
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9_-]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 50);
+      return slug || ('plan-' + Date.now());
+    }
+
+    function openSavePlanModal() {
+      const input = document.getElementById('save-plan-name');
+      input.value = activePlanId ? activePlanName : '';
+      document.getElementById('save-plan-modal').classList.add('open');
+      document.body.classList.add('modal-open');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    async function submitSavePlan(e) {
+      e.preventDefault();
+      const rawName = document.getElementById('save-plan-name').value.trim();
+      if (!rawName) return;
+
+      const btn = document.getElementById('save-plan-submit');
+      btn.disabled = true;
+      btn.textContent = 'Guardando...';
+
+      const planId = slugifyPlanName(rawName);
+      const cleanItems = state
+        .filter(x => x && x.placeId && PLACES[x.placeId])
+        .slice(0, 60)
+        .map(x => ({
+          uid: String(x.uid || ('u_' + Math.random().toString(36).slice(2, 8))),
+          placeId: String(x.placeId),
+          day: ['fri', 'sat', 'sun'].includes(x.day) ? x.day : 'fri',
+          start: String(x.start || ''),
+          duration: Number(x.duration || 60),
+          done: Boolean(x.done)
+        }));
+
+      try {
+        const res = await fetch(`${DB_BASE_URL}/${encodeURIComponent(planId)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: rawName.slice(0, 60),
+            items: cleanItems,
+            updatedAt: new Date().toISOString()
+          })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        setActivePlanMeta(planId, rawName.slice(0, 60));
+        persistState();
+        closeAllModals();
+        showToast(`☁️ "${rawName}" guardado para todos`);
+      } catch (err) {
+        console.error(err);
+        showToast('❌ Error al guardar en la nube');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '☁️ Guardar en la nube';
+      }
+    }
+
+    async function openLoadPlansModal() {
+      const body = document.getElementById('load-plans-body');
+      body.innerHTML = `<p style="margin:0;font-size:0.9rem;color:var(--text-muted);">Cargando planes compartidos...</p>`;
+      document.getElementById('load-plans-modal').classList.add('open');
+      document.body.classList.add('modal-open');
+
+      try {
+        const res = await fetch(`${DB_BASE_URL}.json`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const raw = await res.json();
+        const plans = [];
+        if (raw && typeof raw === 'object') {
+          Object.entries(raw).forEach(([id, d]) => {
+            if (d && d.name && Array.isArray(d.items)) {
+              plans.push({ id, ...d });
+            }
+          });
+        }
+        plans.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+
+        let html = `<div class="plan-list">`;
+
+        if (plans.length === 0) {
+          html += `<p style="margin:0.4rem 0 0;font-size:0.85rem;color:var(--text-muted);">Todavía no hay planes guardados en la nube. Usa «💾 Guardar plan» para crear el primero.</p>`;
+        } else {
+          plans.forEach(p => {
+            const dt = p.updatedAt ? new Date(p.updatedAt).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' }) : '';
+            html += `
+              <div class="plan-row ${activePlanId === p.id ? 'is-active' : ''}">
+                <div class="plan-row-info">
+                  <strong>📋 ${escapeHtml(p.name)}</strong>
+                  <span>${p.items.length} paradas${dt ? ' · Actualizado ' + dt : ''}</span>
+                </div>
+                <div class="plan-row-actions">
+                  <button class="btn btn-primary" onclick="loadCloudPlan('${p.id}')">Cargar</button>
+                  <button class="btn" title="Borrar plan" onclick="deleteCloudPlan('${p.id}', '${escapeHtml(p.name).replace(/'/g, "\\'")}')">🗑️</button>
+                </div>
+              </div>
+            `;
+          });
+        }
+
+        html += `</div>`;
+        body.innerHTML = html;
+      } catch (err) {
+        console.error(err);
+        body.innerHTML = `<p style="margin:0;color:var(--err);">Error al cargar los planes de la nube.</p>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    async function loadCloudPlan(planId) {
+      try {
+        const res = await fetch(`${DB_BASE_URL}/${encodeURIComponent(planId)}.json`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!data || !Array.isArray(data.items)) {
+          showToast('❌ Ese plan ya no existe');
+          return;
+        }
+        state = data.items
+          .filter(x => x && x.placeId && PLACES[x.placeId])
+          .map(x => ({ ...x, start: x.start || '', done: Boolean(x.done) }));
+        setActivePlanMeta(planId, data.name);
+        renderAll();
+        closeAllModals();
+        showToast(`📥 "${data.name}" cargado`);
+      } catch (err) {
+        console.error(err);
+        showToast('❌ Error al cargar el plan');
+      }
+    }
+
+    async function deleteCloudPlan(planId, planName) {
+      if (!confirm(`¿Seguro que quieres borrar "${planName}" para todos?`)) return;
+      try {
+        const res = await fetch(`${DB_BASE_URL}/${encodeURIComponent(planId)}.json`, { method: 'DELETE' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (activePlanId === planId) {
+          setActivePlanMeta('plan-original', 'Plan original');
+        }
+        showToast(`🗑️ "${planName}" eliminado`);
+        openLoadPlansModal();
+      } catch (err) {
+        console.error(err);
+        showToast('❌ Error al borrar');
+      }
+    }
+
+    async function syncActivePlanOnStart() {
+      updateActivePlanBadge();
+      if (!activePlanId) return;
+      try {
+        const res = await fetch(`${DB_BASE_URL}/${encodeURIComponent(activePlanId)}.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.items)) {
+          state = data.items
+            .filter(x => x && x.placeId && PLACES[x.placeId])
+            .map(x => ({ ...x, start: x.start || '', done: Boolean(x.done) }));
+          setActivePlanMeta(activePlanId, data.name);
+          renderAll();
+        }
+      } catch (err) {
+        console.warn('No se pudo sincronizar el plan activo al inicio:', err);
+      }
+    }
+
+    function weatherCodeToLabel(code) {
+      if (code === 0) return ['☀️', 'despejado'];
+      if (code <= 3) return ['🌤️', 'poco nuboso'];
+      if (code === 45 || code === 48) return ['🌫️', 'niebla'];
+      if (code >= 51 && code <= 67) return ['🌧️', 'lluvia'];
+      if (code >= 71 && code <= 77) return ['❄️', 'nieve'];
+      if (code >= 80 && code <= 82) return ['🌦️', 'chubascos'];
+      if (code >= 95) return ['⛈️', 'tormenta'];
+      return ['☁️', 'nuboso'];
+    }
+
+    async function loadLiveWeather() {
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=42.3439&longitude=-3.6969&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset&timezone=Europe%2FMadrid&start_date=2026-12-11&end_date=2026-12-13';
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const data = await res.json();
+        const d = data.daily;
+        if (!d || !Array.isArray(d.time) || d.time.length < 3) return;
+
+        const dayNames = ['Vie 11', 'Sáb 12', 'Dom 13'];
+        const pills = d.time.slice(0, 3).map((_, i) => {
+          const [icon, label] = weatherCodeToLabel(d.weather_code[i]);
+          const tMin = Math.round(d.temperature_2m_min[i]);
+          const tMax = Math.round(d.temperature_2m_max[i]);
+          const rain = d.precipitation_probability_max ? d.precipitation_probability_max[i] : null;
+          const rainTxt = rain !== null ? ` · 💧${rain}%` : '';
+          return `<span class="weather-pill">${icon} ${dayNames[i]}: ${tMin}–${tMax} °C (${label}${rainTxt})</span>`;
+        });
+
+        const sunsetIso = d.sunset && d.sunset[0];
+        const sunsetTime = sunsetIso ? sunsetIso.slice(11, 16) : '17:42';
+        pills.push(`<span class="weather-pill">🌇 Anochece: ${sunsetTime} h</span>`);
+
+        document.getElementById('weather-strip').innerHTML = pills.join('');
+      } catch (err) {
+        console.warn('Open-Meteo fallback activo:', err);
+      }
+    }
+
+    async function resetDefaultPlan() {
+      try {
+        const res = await fetch(`${DB_BASE_URL}/plan-original.json`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.items)) {
+            state = data.items
+              .filter(x => x && x.placeId && PLACES[x.placeId])
+              .map(x => ({ ...x, start: x.start || '', done: Boolean(x.done) }));
+            setActivePlanMeta('plan-original', data.name || 'Plan original');
+            renderAll();
+            showToast('🔄 Plan original restaurado');
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Fallback a DEFAULT_PLAN local:', err);
+      }
+      state = structuredClone(DEFAULT_PLAN);
+      setActivePlanMeta('plan-original', 'Plan original');
+      renderAll();
+      showToast('🔄 Plan original restaurado');
+    }
+
+    function clearAllHours() {
+      state.forEach(x => { x.start = ''; });
+      renderAll();
+      showToast('🕒 Horas limpiadas (solo orden por tarjetas)');
+    }
+
+    function setAddTarget(day) {
+      addTargetDay = day;
+      ['fri', 'sat', 'sun'].forEach(d => {
+        document.getElementById(`add-target-${d}`).classList.toggle('active', d === day);
+      });
+    }
+
+    function addPlace(placeId) {
+      const p = PLACES[placeId];
+      state.push({
+        uid: 'u_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        placeId,
+        day: addTargetDay,
+        start: '',
+        duration: 60,
+        done: false
+      });
+      renderAll();
+      showToast(`➕ Añadido "${p.name}" al ${DAY_INFO[addTargetDay].title.split(' ')[0]}`);
+    }
+
+    function toggleDone(uid) {
+      const item = state.find(x => x.uid === uid);
+      if (!item) return;
+      item.done = !item.done;
+      renderAll();
+      showToast(item.done ? '✓ Marcada como hecha' : '↩️ Marcada como pendiente');
+    }
+
+    function removeItem(uid) {
+      state = state.filter(x => x.uid !== uid);
+      renderAll();
+      showToast('Parada quitada');
+    }
+
+    function moveDay(uid, newDay) {
+      const idx = state.findIndex(x => x.uid === uid);
+      if (idx === -1 || state[idx].day === newDay) return;
+      const [item] = state.splice(idx, 1);
+      item.day = newDay;
+      state.push(item);
+      renderAll();
+      showToast(`Movido al ${DAY_INFO[newDay].title.split(' ')[0]}`);
+    }
+
+    function moveOrder(uid, direction) {
+      const item = state.find(x => x.uid === uid);
+      if (!item) return;
+      const dayItems = state.filter(x => x.day === item.day && Boolean(x.done) === Boolean(item.done));
+      const pos = dayItems.findIndex(x => x.uid === uid);
+      const targetPos = pos + direction;
+      if (targetPos < 0 || targetPos >= dayItems.length) return;
+
+      const swapUid = dayItems[targetPos].uid;
+      const globalA = state.findIndex(x => x.uid === uid);
+      const globalB = state.findIndex(x => x.uid === swapUid);
+      [state[globalA], state[globalB]] = [state[globalB], state[globalA]];
+      renderAll();
+    }
+
+    function updateHour(uid, value) {
+      const item = state.find(x => x.uid === uid);
+      if (!item) return;
+      item.start = value;
+      renderAll();
+    }
+
+    function reorderDrop(sourceUid, targetUid, targetDay) {
+      if (!sourceUid || sourceUid === targetUid) return;
+      const srcIdx = state.findIndex(x => x.uid === sourceUid);
+      if (srcIdx === -1) return;
+      const [moved] = state.splice(srcIdx, 1);
+      moved.day = targetDay;
+      if (targetUid) {
+        const tgtIdx = state.findIndex(x => x.uid === targetUid);
+        state.splice(tgtIdx, 0, moved);
+      } else {
+        state.push(moved);
+      }
+      renderAll();
+    }
+
+    function renderSummary() {
+      const total = state.length;
+      const doneCount = state.filter(x => x.done).length;
+      const uniqueIds = new Set(state.map(x => x.placeId));
+      let cost = 0;
+      uniqueIds.forEach(id => { cost += PLACES[id].price || 0; });
+
+      document.getElementById('summary-stats').innerHTML = `
+        <div class="stat-pill">📍 <strong>${total}</strong> paradas en el plan</div>
+        <div class="stat-pill">✅ <strong>${doneCount} / ${total}</strong> hechas</div>
+        <div class="stat-pill">🎟️ <strong>${cost} €</strong> aprox. en entradas</div>
+        <div class="stat-pill">✋ Arrastra o usa <b>◀ ▶</b> para ordenar</div>
+      `;
+    }
+
+    function renderBoard() {
+      const stack = document.getElementById('days-stack');
+      stack.innerHTML = '';
+
+      ['fri', 'sat', 'sun'].forEach(dayKey => {
+        const rawDayItems = state.filter(x => x.day === dayKey);
+        const pendingItems = rawDayItems.filter(x => !x.done);
+        const doneItems = rawDayItems.filter(x => x.done);
+        const dayItems = [...pendingItems, ...doneItems];
+
+        const block = document.createElement('section');
+        block.className = 'day-block';
+        block.id = `day-${dayKey}`;
+
+        block.ondragover = e => {
+          e.preventDefault();
+          block.classList.add('drag-over');
+        };
+        block.ondragleave = () => block.classList.remove('drag-over');
+        block.ondrop = e => {
+          e.preventDefault();
+          block.classList.remove('drag-over');
+          if (draggedUid && !e.target.closest('.stop-card')) {
+            reorderDrop(draggedUid, null, dayKey);
+          }
+        };
+
+        block.innerHTML = `
+          <div class="day-header">
+            <div class="day-title-group">
+              <h2>${DAY_INFO[dayKey].title}</h2>
+              <p>${DAY_INFO[dayKey].sub}</p>
+            </div>
+            <span class="day-count-badge">${dayItems.length} ${dayItems.length === 1 ? 'parada' : 'paradas'}</span>
+          </div>
+        `;
+
+        const flow = document.createElement('div');
+        flow.className = 'cards-flow';
+
+        if (dayItems.length === 0) {
+          flow.innerHTML = `<div class="empty-day">Sin paradas este día. Añade sitios abajo o arrastra tarjetas aquí.</div>`;
+        } else {
+          dayItems.forEach((item, idx) => {
+            const p = PLACES[item.placeId];
+            const card = document.createElement('article');
+            card.className = `stop-card${item.done ? ' is-done' : ''}`;
+            card.draggable = true;
+
+            card.ondragstart = e => {
+              draggedUid = item.uid;
+              card.classList.add('dragging');
+              e.dataTransfer.effectAllowed = 'move';
+            };
+            card.ondragend = () => {
+              draggedUid = null;
+              card.classList.remove('dragging');
+              document.querySelectorAll('.drop-target').forEach(el => el.classList.remove('drop-target'));
+            };
+            card.ondragover = e => {
+              e.preventDefault();
+              if (draggedUid && draggedUid !== item.uid) card.classList.add('drop-target');
+            };
+            card.ondragleave = () => card.classList.remove('drop-target');
+            card.ondrop = e => {
+              e.preventDefault();
+              e.stopPropagation();
+              card.classList.remove('drop-target');
+              if (draggedUid && draggedUid !== item.uid) {
+                reorderDrop(draggedUid, item.uid, dayKey);
+              }
+            };
+
+            let timeBadge = '';
+            let softNoticeHtml = '';
+            const startMin = toMin(item.start);
+            if (startMin !== null) {
+              const issues = p.validate(dayKey, startMin, startMin + (item.duration || 60));
+              if (issues.some(i => i.level === 'err')) {
+                timeBadge = `<span class="time-status-dot err" title="${issues[0].text}">❌ Cerrado</span>`;
+              } else if (issues.some(i => i.level === 'warn')) {
+                timeBadge = `<span class="time-status-dot warn" title="${issues[0].text}">⚠️ Ajustado</span>`;
+              } else {
+                timeBadge = `<span class="time-status-dot ok">✓ OK</span>`;
+              }
+            } else if (p.dayWarning) {
+              const warnText = p.dayWarning(dayKey);
+              if (warnText) {
+                softNoticeHtml = `<div class="soft-notice">⚠️ ${warnText}</div>`;
+              }
+            }
+
+            const groupItems = item.done ? doneItems : pendingItems;
+            const groupPos = groupItems.findIndex(x => x.uid === item.uid);
+
+            card.innerHTML = `
+              <div class="card-top-bar" title="Arrastra para reordenar">
+                <div class="card-top-meta">
+                  <span class="order-badge">⠿ #${idx + 1}</span>
+                  <span class="zone-pill">${p.zone}</span>
+                  <span class="price-pill">${p.price === 0 ? 'Gratis' : p.price + ' €'}</span>
+                </div>
+                <div class="card-top-actions">
+                  <button class="done-btn ${item.done ? 'checked' : ''}" title="${item.done ? 'Marcar como pendiente' : 'Marcar como hecha'}" onclick="event.stopPropagation(); toggleDone('${item.uid}')">✓</button>
+                  <button class="remove-btn" title="Quitar del plan" onclick="event.stopPropagation(); removeItem('${item.uid}')">✕</button>
+                </div>
+              </div>
+
+              <div class="card-clickable" onclick="openPlaceModal('${p.id}', '${item.uid}')">
+                <div class="card-icon-title">
+                  <span class="card-icon">${p.icon}</span>
+                  <h3 class="card-title">${p.name}</h3>
+                </div>
+                <p class="card-teaser">${p.teaser}</p>
+                <div class="card-open-hint">📖 Ver guía, mapa e historia →</div>
+              </div>
+
+              ${softNoticeHtml}
+
+              <div class="card-time-row" onclick="event.stopPropagation()">
+                <div class="time-input-wrap">
+                  <span>🕒</span>
+                  <input class="time-input-clean" type="time" value="${item.start || ''}" onchange="updateHour('${item.uid}', this.value)" title="Hora opcional" />
+                  ${item.start ? `<button class="time-clear-btn" title="Borrar hora" onclick="updateHour('${item.uid}', '')">✕</button>` : ''}
+                </div>
+                ${timeBadge}
+              </div>
+
+              <div class="card-controls" onclick="event.stopPropagation()">
+                <div class="move-arrows">
+                  <button class="mini-btn" title="Mover antes" ${groupPos === 0 ? 'disabled' : ''} onclick="moveOrder('${item.uid}', -1)">◀</button>
+                  <button class="mini-btn" title="Mover después" ${groupPos === groupItems.length - 1 ? 'disabled' : ''} onclick="moveOrder('${item.uid}', 1)">▶</button>
+                </div>
+                <div class="day-pills">
+                  <button class="day-pill-btn ${dayKey === 'fri' ? 'active' : ''}" onclick="moveDay('${item.uid}', 'fri')">Vie</button>
+                  <button class="day-pill-btn ${dayKey === 'sat' ? 'active' : ''}" onclick="moveDay('${item.uid}', 'sat')">Sáb</button>
+                  <button class="day-pill-btn ${dayKey === 'sun' ? 'active' : ''}" onclick="moveDay('${item.uid}', 'sun')">Dom</button>
+                </div>
+              </div>
+            `;
+
+            flow.appendChild(card);
+          });
+        }
+
+        block.appendChild(flow);
+        stack.appendChild(block);
+      });
+    }
+
+    function renderPool() {
+      const pool = document.getElementById('pool-chips');
+      pool.innerHTML = '';
+      const inPlanIds = new Set(state.map(x => x.placeId));
+      const available = Object.values(PLACES).filter(p => p.id !== 'comida' && !inPlanIds.has(p.id));
+
+      available.forEach(p => {
+        const group = document.createElement('div');
+        group.className = 'pool-chip-group';
+
+        const addBtn = document.createElement('button');
+        addBtn.className = 'btn';
+        addBtn.textContent = `+ ${p.icon} ${p.name}`;
+        addBtn.onclick = () => addPlace(p.id);
+
+        const infoBtn = document.createElement('button');
+        infoBtn.className = 'btn pool-chip-info';
+        infoBtn.title = `Ver guía de ${p.name}`;
+        infoBtn.textContent = '📖';
+        infoBtn.onclick = () => openPlaceModal(p.id, null);
+
+        group.appendChild(addBtn);
+        group.appendChild(infoBtn);
+        pool.appendChild(group);
+      });
+
+      if (available.length === 0) {
+        const note = document.createElement('span');
+        note.style.cssText = 'font-size:0.83rem;color:var(--text-muted);width:100%;';
+        note.textContent = 'Todos los monumentos ya están en tu plan. Si quitas alguno de arriba, reaparecerá aquí.';
+        pool.appendChild(note);
+      }
+
+      const comida = PLACES.comida;
+      const comidaGroup = document.createElement('div');
+      comidaGroup.className = 'pool-chip-group';
+
+      const comidaAdd = document.createElement('button');
+      comidaAdd.className = 'btn';
+      comidaAdd.textContent = `+ ${comida.icon} Añadir Comida / Tapeo`;
+      comidaAdd.onclick = () => addPlace('comida');
+
+      const comidaInfo = document.createElement('button');
+      comidaInfo.className = 'btn pool-chip-info';
+      comidaInfo.title = `Ver guía de ${comida.name}`;
+      comidaInfo.textContent = '📖';
+      comidaInfo.onclick = () => openPlaceModal('comida', null);
+
+      comidaGroup.appendChild(comidaAdd);
+      comidaGroup.appendChild(comidaInfo);
+      pool.appendChild(comidaGroup);
+    }
+
+    function renderDirectory() {
+      const q = (document.getElementById('dir-search').value || '').trim().toLowerCase();
+      const grid = document.getElementById('directory-grid');
+      grid.innerHTML = '';
+
+      Object.values(PLACES)
+        .filter(p => {
+          if (!q) return true;
+          return (
+            p.name.toLowerCase().includes(q) ||
+            p.zone.toLowerCase().includes(q) ||
+            p.teaser.toLowerCase().includes(q)
+          );
+        })
+        .forEach(p => {
+          const card = document.createElement('article');
+          card.className = 'dir-card';
+          card.onclick = () => openPlaceModal(p.id, null);
+          card.innerHTML = `
+            <div class="dir-card-top">
+              <h3>${p.icon} ${p.name}</h3>
+              <span class="zone-pill">${p.zone}</span>
+            </div>
+            <p>${p.teaser}</p>
+            <div class="dir-card-meta">
+              <span>🕒 ${p.hoursText.split('·')[0]}</span>
+              <span>🎟️ ${p.priceText}</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+    }
+
+    function openPlaceModal(placeId, uid) {
+      const p = PLACES[placeId];
+      if (!p) return;
+      currentModalPlaceId = placeId;
+      currentModalUid = uid;
+
+      document.getElementById('modal-title').textContent = `${p.icon} ${p.name}`;
+      document.getElementById('modal-badges').innerHTML = `
+        <span class="m-badge">📍 ${p.zone}</span>
+        <span class="m-badge">🎟️ ${p.priceText}</span>
+      `;
+
+      const partsHtml = p.parts.map(pt => `
+        <div class="part-card">
+          <strong>${pt.title}</strong>
+          <span>${pt.desc}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="practical-grid">
+          <div class="info-box">
+            <div class="info-box-label">🕒 Horario y entrada</div>
+            <p><strong>${p.hoursText}</strong></p>
+            <p style="margin-top:0.25rem;color:var(--text-muted);font-size:0.83rem;">Precio orientativo: ${p.priceText}</p>
+            ${p.bookingNote ? `<div class="booking-alert">${p.bookingNote}</div>` : ''}
+          </div>
+
+          <div class="info-box">
+            <div class="info-box-label">🗺️ Dónde está y cómo llegar</div>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.25rem;">${p.address}</p>
+            <p>${p.howToGet}</p>
+            <div class="info-links">
+              <a class="ext-link maps" href="${p.mapsUrl}" target="_blank" rel="noopener">📍 Abrir en Google Maps</a>
+              <a class="ext-link wiki" href="${p.wikiUrl}" target="_blank" rel="noopener">📚 Wikipedia</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h3>📜 Contexto e historia esquematizada</h3>
+          <ul>${p.context.map(c => `<li>${c}</li>`).join('')}</ul>
+        </div>
+
+        <div class="guide-section">
+          <h3>🏛️ Partes clave y qué mirar</h3>
+          <div class="parts-grid">${partsHtml}</div>
+        </div>
+
+        <div class="curiosity-box">
+          <h3>💡 Datos clave y curiosidades</h3>
+          <ul>${p.curiosities.map(c => `<li>${c}</li>`).join('')}</ul>
+        </div>
+
+        <div class="compare-box">
+          <h3>⚖️ Comparaciones con otros sitios</h3>
+          <ul>${p.comparisons.map(c => `<li>${c}</li>`).join('')}</ul>
+        </div>
+      `;
+
+      const footer = document.getElementById('modal-footer');
+      if (uid) {
+        const idx = state.findIndex(x => x.uid === uid);
+        const item = state[idx];
+        const dayItems = state.filter(x => x.day === item.day);
+        const pos = dayItems.findIndex(x => x.uid === uid);
+        const prevItem = pos > 0 ? dayItems[pos - 1] : null;
+        const nextItem = pos < dayItems.length - 1 ? dayItems[pos + 1] : null;
+
+        footer.innerHTML = `
+          <div style="font-size:0.83rem;color:var(--text-muted);font-weight:600;">
+            En tu plan: <strong>${DAY_INFO[item.day].title.split(' ')[0]} · #${pos + 1}</strong>
+          </div>
+          <div style="display:flex;gap:0.45rem;">
+            <button class="btn" ${!prevItem ? 'disabled' : ''} onclick="openPlaceModal('${prevItem ? prevItem.placeId : ''}', '${prevItem ? prevItem.uid : ''}')">← Anterior</button>
+            <button class="btn" ${!nextItem ? 'disabled' : ''} onclick="openPlaceModal('${nextItem ? nextItem.placeId : ''}', '${nextItem ? nextItem.uid : ''}')">Siguiente →</button>
+            <button class="btn btn-primary" onclick="closeModal()">Cerrar</button>
+          </div>
+        `;
+      } else {
+        footer.innerHTML = `
+          <button class="btn" onclick="addPlace('${p.id}'); closeModal();">➕ Añadir al ${DAY_INFO[addTargetDay].title.split(' ')[0]}</button>
+          <button class="btn btn-primary" onclick="closeModal()">Cerrar</button>
+        `;
+      }
+
+      document.getElementById('detail-modal').classList.add('open');
+      document.body.classList.add('modal-open');
+      document.getElementById('modal-body').scrollTop = 0;
+    }
+
+    function closeModal() {
+      closeAllModals();
+    }
+
+    function closeAllModals() {
+      ['detail-modal', 'save-plan-modal', 'load-plans-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      });
+      document.body.classList.remove('modal-open');
+    }
+
+    function onBackdropClick(e) {
+      if (e.target.classList.contains('modal-backdrop')) closeAllModals();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeAllModals();
+    });
+
+    function renderAll() {
+      persistState();
+      renderSummary();
+      renderBoard();
+      renderPool();
+    }
+
+    renderAll();
+    syncActivePlanOnStart();
+    loadLiveWeather();
+  </script>
+</body>
+</html>
